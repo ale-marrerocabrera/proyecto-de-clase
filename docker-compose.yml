@@ -1,0 +1,15 @@
+services:
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: tienda-php
+    ports:
+      - "81:80"
+    volumes:
+      - /src:/var/www/html
+    environment:
+      - PHP_DISPLAY_ERRORS=On
+      - PHP_ERROR_REPORTING=E_ALL
+    command: bash -c "sass /var/www/html/scss/styles.scss /var/www/html/css/styles.css --watch & apache2-foreground"
+    restart: unless-stopped
