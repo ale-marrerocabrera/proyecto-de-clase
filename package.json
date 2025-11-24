@@ -16,8 +16,8 @@
   "main": "main.js",
   "scripts": {
     "sass": "sass src/scss/styles.scss src/css/styles.css",
-    "sass:watch": "sass scss/styles.scss css/styles.css --watch",
-    "sass:prod": "sass scss/styles.scss css/styles.css --style=compressed",
+    "sass:watch": "sass src/scss/styles.scss src/css/styles.css --watch",
+    "sass:prod": "sass src/scss/styles.scss src/css/styles.css --style=compressed",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
   "devDependencies": {
