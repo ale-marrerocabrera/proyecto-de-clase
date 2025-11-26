@@ -76,8 +76,8 @@ $translations = [
     ]
 ];
 
-function t($key) {
+function t($key)
+{
     global $translations, $lang;
     return $translations[$lang][$key] ?? $key;
 }
-?>
