@@ -1,5 +1,63 @@
 @use "variables.scss" as v;
 
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+}
+
 body {
-  background-color: v.$dark-bg;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  line-height: 1.6;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  transition: background-color v.$transition-normal, color v.$transition-normal;
+
+  &.light {
+    background-color: v.$light-bg;
+    color: v.$light-text;
+  }
+
+  &.dark {
+    background-color: v.$dark-bg;
+    color: v.$dark-text;
+  }
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: v.$spacing-lg;
+}
+
+.header {
+  padding: v.$spacing-md v.$spacing-lg;
+  box-shadow: v.$shadow-sm;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  transition: background-color v.$transition-normal;
+
+  .light & {
+    background-color: v.$light-header-bg;
+  }
+
+  .dark & {
+    background-color: v.$dark-header-bg;
+  }
+
+  &__container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: v.$spacing-md;
+  }
 }
