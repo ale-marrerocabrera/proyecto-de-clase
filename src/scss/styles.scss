@@ -1,4 +1,5 @@
 @use "variables.scss" as v;
+@use "sass:color";
 
 * {
   margin: 0;
@@ -159,5 +160,317 @@ body {
   .dark & {
     background-color: v.$dark-header-bg;
     color: v.$dark-text-muted;
+  }
+}
+
+.products {
+  &__title {
+    margin-bottom: v.$spacing-xl;
+    text-align: center;
+    font-size: 2rem;
+  }
+
+  &__grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: v.$spacing-lg;
+  }
+}
+
+.product-card {
+  border-radius: v.$border-radius-lg;
+  overflow: hidden;
+  transition: transform v.$transition-fast, box-shadow v.$transition-fast;
+
+  .light & {
+    background-color: v.$light-card-bg;
+    box-shadow: v.$shadow-sm;
+  }
+
+  .dark & {
+    background-color: v.$dark-card-bg;
+    box-shadow: v.$shadow-md;
+  }
+
+  &:hover {
+    transform: translateY(-4px);
+    box-shadow: v.$shadow-lg;
+  }
+
+  &__image {
+    text-align: center;
+    padding: v.$spacing-xl;
+
+    img {
+      width: 90%; // ajusta según quieras
+      height: auto;
+      display: block;
+      margin: 0 auto;
+      border-radius: 10px;
+    }
+
+    .light & {
+      background-color: v.$light-bg;
+    }
+
+    .dark & {
+      background-color: rgba(255, 255, 255, 0.05);
+    }
+  }
+
+  &__content {
+    padding: v.$spacing-lg;
+  }
+
+  &__name {
+    font-size: 1.1rem;
+    margin-bottom: v.$spacing-sm;
+  }
+
+  &__price {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: v.$primary-color;
+    margin-bottom: v.$spacing-md;
+  }
+
+  &__btn {
+    width: 100%;
+  }
+}
+
+.cart {
+  &__title {
+    text-align: center;
+    margin-bottom: v.$spacing-xl;
+    font-size: 2rem;
+  }
+
+  &__empty {
+    text-align: center;
+    padding: v.$spacing-xl * 2;
+
+    p {
+      font-size: 1.2rem;
+      margin-bottom: v.$spacing-lg;
+    }
+
+    .light & {
+      color: v.$light-text-muted;
+    }
+
+    .dark & {
+      color: v.$dark-text-muted;
+    }
+  }
+
+  &__content {
+    border-radius: v.$border-radius-lg;
+    overflow: hidden;
+
+    .light & {
+      background-color: v.$light-card-bg;
+      box-shadow: v.$shadow-md;
+    }
+
+    .dark & {
+      background-color: v.$dark-card-bg;
+      box-shadow: v.$shadow-md;
+    }
+  }
+
+  &__table {
+    width: 100%;
+    border-collapse: collapse;
+
+    th,
+    td {
+      padding: v.$spacing-md;
+      text-align: left;
+
+      .light & {
+        border-bottom: 1px solid v.$light-border;
+      }
+
+      .dark & {
+        border-bottom: 1px solid v.$dark-border;
+      }
+    }
+
+    th {
+      font-weight: 600;
+
+      .light & {
+        background-color: v.$light-bg;
+      }
+
+      .dark & {
+        background-color: rgba(255, 255, 255, 0.05);
+      }
+    }
+  }
+
+  &__product-icon {
+    margin-right: v.$spacing-sm;
+  }
+
+  &__summary {
+    padding: v.$spacing-lg;
+
+    .light & {
+      background-color: v.$light-bg;
+    }
+
+    .dark & {
+      background-color: rgba(255, 255, 255, 0.05);
+    }
+  }
+
+  &__summary-row {
+    display: flex;
+    justify-content: space-between;
+    padding: v.$spacing-sm 0;
+
+    &--total {
+      font-size: 1.25rem;
+      font-weight: 700;
+      padding-top: v.$spacing-md;
+      margin-top: v.$spacing-sm;
+
+      .light & {
+        border-top: 2px solid v.$light-border;
+      }
+
+      .dark & {
+        border-top: 2px solid v.$dark-border;
+      }
+
+      span:last-child {
+        color: v.$primary-color;
+      }
+    }
+  }
+
+  &__actions {
+    display: flex;
+    justify-content: space-between;
+    padding: v.$spacing-lg;
+    gap: v.$spacing-md;
+    flex-wrap: wrap;
+  }
+}
+
+.cart-actions {
+  margin-top: v.$spacing-xl;
+  text-align: center;
+}
+
+.btn {
+  display: inline-block;
+  padding: v.$spacing-sm v.$spacing-lg;
+  border: none;
+  border-radius: v.$border-radius;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+  text-align: center;
+  transition: all v.$transition-fast;
+
+  &--primary {
+    background-color: v.$primary-color;
+    color: white;
+
+    &:hover {
+      background-color: v.$primary-dark;
+    }
+  }
+
+  &--secondary {
+    .light & {
+      background-color: v.$light-bg;
+      color: v.$light-text;
+      border: 1px solid v.$light-border;
+
+      &:hover {
+        background-color: color.adjust(v.$danger-color, $lightness: -10%);
+      }
+    }
+
+    .dark & {
+      background-color: v.$dark-card-bg;
+      color: v.$dark-text;
+      border: 1px solid v.$dark-border;
+
+      &:hover {
+        background-color: color.adjust(v.$dark-card-bg, $lightness: 5%);
+      }
+    }
+  }
+
+  &--danger {
+    background-color: v.$danger-color;
+    color: white;
+
+    &:hover {
+      background-color: color.adjust(v.$danger-color, $lightness: -10%);
+    }
+  }
+
+  &--small {
+    padding: v.$spacing-xs v.$spacing-sm;
+    font-size: 0.875rem;
+  }
+
+  &--large {
+    padding: v.$spacing-md v.$spacing-xl;
+    font-size: 1.1rem;
+  }
+
+  &--full {
+    width: 100%;
+  }
+}
+
+.form-group {
+  margin-bottom: v.$spacing-lg;
+}
+
+.form-label {
+  display: block;
+  margin-bottom: v.$spacing-sm;
+  font-weight: 600;
+}
+
+.form-input,
+.form-select {
+  width: 100%;
+  padding: v.$spacing-md;
+  border-radius: v.$border-radius;
+  font-size: 1rem;
+  transition: border-color v.$transition-fast, box-shadow v.$transition-fast;
+
+  .light & {
+    background-color: v.$light-card-bg;
+    border: 1px solid v.$light-border;
+    color: v.$light-text;
+
+    &:focus {
+      outline: none;
+      border-color: v.$primary-color;
+      box-shadow: 0 0 0 3px rgba(v.$primary-color, 0.2);
+    }
+  }
+
+  .dark & {
+    background-color: v.$dark-bg;
+    border: 1px solid v.$dark-border;
+    color: v.$dark-text;
+
+    &:focus {
+      outline: none;
+      border-color: v.$primary-color;
+      box-shadow: 0 0 0 3px rgba(v.$primary-color, 0.3);
+    }
   }
 }
