@@ -2,6 +2,6 @@
         <p>&copy; <?php echo date('Y'); ?> <?php echo t('site_title'); ?></p>
     </footer>
     <div id="toast" class="toast"></div>
-    <script src="js/main.js"></script>
+    <script type="module" src="js/main.js"></script>
 </body>
 </html>
