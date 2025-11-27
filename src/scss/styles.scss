@@ -60,4 +60,104 @@ body {
     flex-wrap: wrap;
     gap: v.$spacing-md;
   }
+
+  &__logo {
+    font-size: 1.5rem;
+    font-weight: 700;
+    text-decoration: none;
+    color: v.$primary-color;
+  }
+
+  &__nav {
+    display: flex;
+    align-items: center;
+    gap: v.$spacing-md;
+    flex-wrap: wrap;
+  }
+}
+
+.nav__link {
+  text-decoration: none;
+  padding: v.$spacing-sm v.$spacing-md;
+  border-radius: v.$border-radius;
+  transition: all v.$transition-fast;
+
+  .light & {
+    color: v.$light-text;
+
+    &:hover {
+      background-color: rgba(v.$primary-color, 0.1);
+      color: v.$primary-color;
+    }
+  }
+
+  .dark & {
+    color: v.$dark-text;
+
+    &:hover {
+      background-color: rgba(v.$primary-color, 0.2);
+      color: v.$primary-color;
+    }
+  }
+
+  &--cart {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: v.$spacing-xs;
+  }
+
+  &--logout {
+    color: v.$danger-color !important;
+  }
+}
+
+.nav__user {
+  display: flex;
+  align-items: center;
+  gap: v.$spacing-sm;
+  padding: v.$spacing-sm;
+}
+
+.cart-badge {
+  background-color: v.$danger-color;
+  color: white;
+  font-size: 0.75rem;
+  padding: 2px 8px;
+  border-radius: 10px;
+  min-width: 20px;
+  text-align: center;
+}
+
+.badge {
+  padding: v.$spacing-xs v.$spacing-sm;
+  border-radius: v.$border-radius;
+  font-size: 0.75rem;
+  font-weight: 600;
+
+  &--admin {
+    background-color: v.$warning-color;
+    color: white;
+  }
+}
+
+.main {
+  flex: 1;
+  padding: v.$spacing-lg 0;
+}
+
+.footer {
+  padding: v.$spacing-lg;
+  text-align: center;
+  margin-top: auto;
+
+  .light & {
+    background-color: v.$light-header-bg;
+    color: v.$light-text-muted;
+  }
+
+  .dark & {
+    background-color: v.$dark-header-bg;
+    color: v.$dark-text-muted;
+  }
 }
