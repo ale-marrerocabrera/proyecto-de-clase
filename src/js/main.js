@@ -1,5 +1,4 @@
-const API_URL = "http://localhost:81/proyecto-clase/src/api/products.php";
-
+import { API_URL } from "./variables.js";
 var products = [];
 async function fetchProducts() {
   try {
