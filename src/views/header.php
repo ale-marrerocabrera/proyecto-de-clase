@@ -1,13 +1,19 @@
+<?php require_once "../includes/config.php";
+require_once "../includes/lang.php";
+
+?>
 <!DOCTYPE html>
 <html lang="<?php echo $lang; ?>" data-theme="<?php echo $theme; ?>">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title><?php echo t('site_title'); ?></title>
-    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="../css/styles.css">
 </head>
+
 <body class="<?php echo $theme; ?>">
-        <header class="header">
+    <header class="header">
         <div class="header__container">
             <a href="index.php" class="header__logo"><?php echo t('site_title'); ?></a>
             <nav class="header__nav">
