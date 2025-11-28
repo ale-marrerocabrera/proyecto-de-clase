@@ -10,6 +10,8 @@ require_once "../includes/lang.php";
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title><?php echo t('site_title'); ?></title>
     <link rel="stylesheet" href="../css/styles.css">
+    <script type="module" src="../js/config.js" defer></script>
+    <script type="module" src="../js/products.js" defer></script>
 </head>
 
 <body class="<?php echo $theme; ?>">
