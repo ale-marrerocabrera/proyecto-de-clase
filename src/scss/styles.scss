@@ -181,6 +181,7 @@ body {
   border-radius: v.$border-radius-lg;
   overflow: hidden;
   transition: transform v.$transition-fast, box-shadow v.$transition-fast;
+  justify-content: center;
 
   .light & {
     background-color: v.$light-card-bg;
@@ -584,4 +585,43 @@ body {
       min-width: 100%;
     }
   }
+}
+
+
+#toast-container {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  z-index: 9999;
+}
+
+.toast {
+  color: #fff;
+  padding: 12px 20px;
+  border-radius: 6px;
+  font-size: 15px;
+  opacity: 0;
+  transform: translateY(20px);
+  animation: slideIn 0.4s forwards, fadeOut 0.4s forwards 2.5s;
+}
+
+@keyframes slideIn {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeOut {
+  to {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+}
+
+.hidden {
+  visibility: hidden;
 }

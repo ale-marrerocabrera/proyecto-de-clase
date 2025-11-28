@@ -1,16 +1,5 @@
-import { API_URL } from "./variables.js";
-var products = [];
-async function fetchProducts() {
-  try {
-    const response = await fetch(API_URL);
-    const result = await response.json();
-    products = result.data;
-  } catch (err) {
-    console.error(err);
-  }
-}
-
-await fetchProducts();
+import { fetchProducts } from "./products.js";
+var products = await fetchProducts();
 
 const track = document.getElementById("carouselTrack");
 const prevBtn = document.getElementById("prevBtn");

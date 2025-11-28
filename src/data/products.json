@@ -1,62 +1,303 @@
 [
     {
         "id": 1,
-        "name": "Laptop Gaming",
-        "name_en": "Gaming Laptop",
-        "price": 999.99,
-        "image": "💻"
+        "name": "Smartphone",
+        "name_en": "Smartphone",
+        "price": 699.99,
+        "image": "📱"
     },
     {
         "id": 2,
-        "name": "Auriculares Bluetooth",
-        "name_en": "Bluetooth Headphones",
-        "price": 79.99,
+        "name": "Auriculares Inalámbricos",
+        "name_en": "Wireless Earbuds",
+        "price": 89.99,
         "image": "🎧"
     },
     {
-        "id": 3,
-        "name": "Teclado Mecánico",
-        "name_en": "Mechanical Keyboard",
-        "price": 129.99,
-        "image": "⌨️"
-    },
-    {
-        "id": 4,
-        "name": "Ratón Inalámbrico",
-        "name_en": "Wireless Mouse",
-        "price": 49.99,
-        "image": "🖱️"
-    },
-    {
-        "id": 5,
+        "id": 6,
         "name": "Monitor 4K",
         "name_en": "4K Monitor",
         "price": 399.99,
         "image": "🖥️"
     },
     {
-        "id": 6,
-        "name": "Webcam HD",
-        "name_en": "HD Webcam",
+        "id": 9,
+        "name": "Tablet",
+        "name_en": "Tablet",
+        "price": 299.99,
+        "image": "📟"
+    },
+    {
+        "id": 11,
+        "name": "Cargador Rápido",
+        "name_en": "Fast Charger",
+        "price": 24.99,
+        "image": "🔌"
+    },
+    {
+        "id": 12,
+        "name": "Bocina Bluetooth",
+        "name_en": "Bluetooth Speaker",
+        "price": 59.99,
+        "image": "🔊"
+    },
+    {
+        "id": 14,
+        "name": "Disco SSD 1TB",
+        "name_en": "1TB SSD",
         "price": 89.99,
-        "image": "📷"
+        "image": "💾"
     },
     {
-        "id": 7,
-        "name": "asd",
-        "price": 20,
-        "name_en": "",
-        "stock": 0,
-        "image": "",
-        "created_at": "2025-11-27 20:09:38"
+        "id": 15,
+        "name": "Router WiFi 6",
+        "name_en": "WiFi 6 Router",
+        "price": 129.99,
+        "image": "📡"
     },
     {
-        "id": 8,
-        "name": "asd",
-        "price": 20.99,
-        "name_en": "",
-        "stock": 0,
-        "image": "",
-        "created_at": "2025-11-27 20:10:25"
+        "id": 16,
+        "name": "Proyector HD",
+        "name_en": "HD Projector",
+        "price": 229.99,
+        "image": "📽️"
+    },
+    {
+        "id": 17,
+        "name": "Dron",
+        "name_en": "Drone",
+        "price": 399.99,
+        "image": "🚁"
+    },
+    {
+        "id": 18,
+        "name": "Consola de Videojuegos",
+        "name_en": "Game Console",
+        "price": 499.99,
+        "image": "🎮"
+    },
+    {
+        "id": 19,
+        "name": "Volante Gamer",
+        "name_en": "Gaming Steering Wheel",
+        "price": 249.99,
+        "image": "🕹️"
+    },
+    {
+        "id": 20,
+        "name": "Televisor 55''",
+        "name_en": "55'' TV",
+        "price": 699.99,
+        "image": "📺"
+    },
+    {
+        "id": 21,
+        "name": "Barra de Sonido",
+        "name_en": "Sound Bar",
+        "price": 149.99,
+        "image": "📢"
+    },
+    {
+        "id": 22,
+        "name": "Cámara de Seguridad",
+        "name_en": "Security Camera",
+        "price": 79.99,
+        "image": "🎥"
+    },
+    {
+        "id": 23,
+        "name": "Disco Duro 2TB",
+        "name_en": "2TB Hard Drive",
+        "price": 69.99,
+        "image": "💽"
+    },
+    {
+        "id": 24,
+        "name": "Cable HDMI",
+        "name_en": "HDMI Cable",
+        "price": 9.99,
+        "image": "🧵"
+    },
+    {
+        "id": 25,
+        "name": "Hub USB",
+        "name_en": "USB Hub",
+        "price": 14.99,
+        "image": "🔗"
+    },
+    {
+        "id": 26,
+        "name": "Lámpara LED",
+        "name_en": "LED Lamp",
+        "price": 29.99,
+        "image": "💡"
+    },
+    {
+        "id": 27,
+        "name": "Ventilador Inteligente",
+        "name_en": "Smart Fan",
+        "price": 79.99,
+        "image": "🌀"
+    },
+    {
+        "id": 28,
+        "name": "Termostato Inteligente",
+        "name_en": "Smart Thermostat",
+        "price": 149.99,
+        "image": "🌡️"
+    },
+    {
+        "id": 29,
+        "name": "Cerradura Inteligente",
+        "name_en": "Smart Lock",
+        "price": 179.99,
+        "image": "🔐"
+    },
+    {
+        "id": 30,
+        "name": "Aspiradora Robot",
+        "name_en": "Robot Vacuum",
+        "price": 249.99,
+        "image": "🤖"
+    },
+    {
+        "id": 31,
+        "name": "Batería Portátil",
+        "name_en": "Power Bank",
+        "price": 39.99,
+        "image": "🔋"
+    },
+    {
+        "id": 32,
+        "name": "Control Universal",
+        "name_en": "Universal Remote",
+        "price": 19.99,
+        "image": "🎛️"
+    },
+    {
+        "id": 33,
+        "name": "Repetidor WiFi",
+        "name_en": "WiFi Extender",
+        "price": 34.99,
+        "image": "📡"
+    },
+    {
+        "id": 34,
+        "name": "Cámara Web HD",
+        "name_en": "HD Webcam",
+        "price": 59.99,
+        "image": "🎦"
+    },
+    {
+        "id": 35,
+        "name": "Teclado Inalámbrico",
+        "name_en": "Wireless Keyboard",
+        "price": 49.99,
+        "image": "⌨️"
+    },
+    {
+        "id": 36,
+        "name": "Mouse Inalámbrico",
+        "name_en": "Wireless Mouse",
+        "price": 24.99,
+        "image": "🖱️"
+    },
+    {
+        "id": 37,
+        "name": "Soporte para Laptop",
+        "name_en": "Laptop Stand",
+        "price": 29.99,
+        "image": "🪧"
+    },
+    {
+        "id": 38,
+        "name": "Silla Gamer",
+        "name_en": "Gaming Chair",
+        "price": 199.99,
+        "image": "🪑"
+    },
+    {
+        "id": 39,
+        "name": "Micrófono USB",
+        "name_en": "USB Microphone",
+        "price": 79.99,
+        "image": "🎙️"
+    },
+    {
+        "id": 40,
+        "name": "Teclado Retroiluminado",
+        "name_en": "Backlit Keyboard",
+        "price": 59.99,
+        "image": "🌈"
+    },
+    {
+        "id": 41,
+        "name": "Amplificador de Audio",
+        "name_en": "Audio Amplifier",
+        "price": 129.99,
+        "image": "🎚️"
+    },
+    {
+        "id": 42,
+        "name": "Cámara Deportiva",
+        "name_en": "Action Camera",
+        "price": 199.99,
+        "image": "📹"
+    },
+    {
+        "id": 43,
+        "name": "Estación de Carga Wireless",
+        "name_en": "Wireless Charging Dock",
+        "price": 39.99,
+        "image": "🛜"
+    },
+    {
+        "id": 44,
+        "name": "Luz RGB",
+        "name_en": "RGB Light",
+        "price": 24.99,
+        "image": "🟥"
+    },
+    {
+        "id": 45,
+        "name": "Controlador MIDI",
+        "name_en": "MIDI Controller",
+        "price": 149.99,
+        "image": "🎼"
+    },
+    {
+        "id": 46,
+        "name": "Sistema de Alarma",
+        "name_en": "Alarm System",
+        "price": 129.99,
+        "image": "🚨"
+    },
+    {
+        "id": 47,
+        "name": "Router Mesh",
+        "name_en": "Mesh Router",
+        "price": 199.99,
+        "image": "📡"
+    },
+    {
+        "id": 48,
+        "name": "Mini PC",
+        "name_en": "Mini PC",
+        "price": 299.99,
+        "image": "🖥️"
+    },
+    {
+        "id": 49,
+        "name": "Panel Solar Portátil",
+        "name_en": "Portable Solar Panel",
+        "price": 99.99,
+        "image": "🔆"
+    },
+    {
+        "id": 50,
+        "name": "Cámara 360°",
+        "name_en": "360° Camera",
+        "price": 249.99,
+        "image": "🧿"
     }
 ]

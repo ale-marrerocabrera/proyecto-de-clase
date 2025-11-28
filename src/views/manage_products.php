@@ -6,10 +6,9 @@ if (!isAdmin()) {
     exit("Tienes que ser admin para entrar a esta página");
 }
 ?>
-<div class="products">
-    <div class="product-card">
-        <div class="product-card__name">asd</div>
-    </div>
+<script type="module" src="../js/products.js" defer></script>
+<script type="module" src="../js/config.js" defer></script>
+<div class="products__grid main container" id="manageProducts">
 </div>
 
 </body>
