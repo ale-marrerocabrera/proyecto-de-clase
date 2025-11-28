@@ -17,23 +17,24 @@ require_once "../includes/lang.php";
         <div class="header__container">
             <a href="index.php" class="header__logo"><?php echo t('site_title'); ?></a>
             <nav class="header__nav">
-                <a href="index.php" class="nav__link"><?php echo t('products'); ?></a>
-                <a href="carrito.php" class="nav__link nav__link--cart">
-                    <?php echo t('cart'); ?>
-                    <span class="cart-badge" id="cart-count"><?php echo getCartCount(); ?></span>
-                </a>
-                <a href="preferencias.php" class="nav__link"><?php echo t('preferences'); ?></a>
-                <?php if (isLoggedIn()): ?>
-                    <span class="nav__user">
-                        <?php echo t('welcome'); ?>, <?php echo htmlspecialchars(getUsername()); ?>
-                        <?php if (isAdmin()): ?>
-                            <span class="badge badge--admin">Admin</span>
-                        <?php endif; ?>
-                    </span>
-                    <a href="logout.php" class="nav__link nav__link--logout"><?php echo t('logout'); ?></a>
-                <?php else: ?>
-                    <a href="login.php" class="nav__link"><?php echo t('login'); ?></a>
-                <?php endif; ?>
+                <?php if (isAdmin()): ?><a href="manage_products.php" class="nav__link"><?php echo t('products');
+                                                                                    endif ?></a>
+                    <a href="carrito.php" class="nav__link nav__link--cart">
+                        <?php echo t('cart'); ?>
+                        <span class="cart-badge" id="cart-count"><?php echo getCartCount(); ?></span>
+                    </a>
+                    <a href="preferencias.php" class="nav__link"><?php echo t('preferences'); ?></a>
+                    <?php if (isLoggedIn()): ?>
+                        <span class="nav__user">
+                            <?php echo t('welcome'); ?>, <?php echo htmlspecialchars(getUsername()); ?>
+                            <?php if (isAdmin()): ?>
+                                <span class="badge badge--admin">Admin</span>
+                            <?php endif; ?>
+                        </span>
+                        <a href="logout.php" class="nav__link nav__link--logout"><?php echo t('logout'); ?></a>
+                    <?php else: ?>
+                        <a href="login.php" class="nav__link"><?php echo t('login'); ?></a>
+                    <?php endif; ?>
             </nav>
         </div>
     </header>
