@@ -3,8 +3,9 @@
         "id": 1,
         "name": "Smartphone",
         "name_en": "Smartphone",
-        "price": 699.99,
-        "image": "📱"
+        "price": 629.991,
+        "image": "📱",
+        "updated_at": "2025-11-30 14:54:39"
     },
     {
         "id": 2,

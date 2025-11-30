@@ -587,7 +587,6 @@ body {
   }
 }
 
-
 #toast-container {
   position: fixed;
   bottom: 20px;
@@ -624,4 +623,52 @@ body {
 
 .hidden {
   visibility: hidden;
+}
+
+.login {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 60vh;
+
+  &__card {
+    width: 100%;
+    max-width: 400px;
+    padding: v.$spacing-xl;
+    border-radius: v.$border-radius-lg;
+
+    .light & {
+      background-color: v.$light-card-bg;
+      box-shadow: v.$shadow-lg;
+    }
+
+    .dark & {
+      background-color: v.$dark-card-bg;
+      box-shadow: v.$shadow-lg;
+    }
+  }
+
+  &__title {
+    text-align: center;
+    margin-bottom: v.$spacing-xl;
+    font-size: 1.75rem;
+  }
+
+  &__hint {
+    text-align: center;
+    margin-top: v.$spacing-lg;
+    font-size: 0.875rem;
+
+    .light & {
+      color: v.$light-text-muted;
+    }
+
+    .dark & {
+      color: v.$dark-text-muted;
+    }
+  }
+}
+
+.mt-2 {
+  margin-top: 20px;
 }

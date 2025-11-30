@@ -19,13 +19,18 @@ if ($_SERVER['REQUEST_METHOD'] == "POST") {
 ?>
 
 
-<form action="login.php" method="post">
-    <span><?php echo t("username") ?></span>
-    <input type="text" name="username" id="username">
+<form action="login.php" class="login" method="post">
+    <div class="login__card form-group">
+        <div class="login__title"><?php echo t("login") ?></div>
+        <span class="form-label" ><?php echo t("username") ?></span>
+        <input class="form-input" type="text" name="username" id="username">
 
-    <span><?php echo t("password") ?></span>
-    <input type="text" name="password" id="password">
-    <button><?php echo t("login") ?></button>
+        <span class="form-label"><?php echo t("password") ?></span>
+        <input class="form-input" type="text" name="password" id="password">
+
+        <button class="btn btn--full btn--primary mt-2"><?php echo t("login") ?></button>
+    </div>
+    
 
 </form>
 

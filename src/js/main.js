@@ -1,6 +1,7 @@
 import { fetchProducts } from "./products.js";
 import { showToast } from "./config.js";
 import { API_URL } from "./variables.js";
+import { Producto, ProductoConDescuento } from "./model/producto.js";
 
 window.onload = async () => {
   const productsContainer = document.getElementById("manageProducts");
@@ -15,6 +16,7 @@ window.onload = async () => {
         <div class="product-card__image">${product.image}</div>
         <div class="product-card__price">${product.price}€</div>
         <button class="btn delete-btn" data-id="${product.id}">🗑️</button>
+        <button class="btn discount-btn" data-id="${product.id}">Dto</button>
       </form>
     </div>
   `;
@@ -24,9 +26,9 @@ window.onload = async () => {
   if (productsContainer != null) {
     productsContainer.addEventListener("click", async (e) => {
       if (e.target.classList.contains("delete-btn")) {
-        const id = e.target.dataset.id;
+        let id = e.target.dataset.id;
 
-        const res = await fetch(`${API_URL}/${id}`, {
+        let res = await fetch(`${API_URL}/${id}`, {
           method: "DELETE",
         });
 
@@ -35,6 +37,32 @@ window.onload = async () => {
           setTimeout(() => location.reload(), 3000);
         } else {
           showToast("Error al eliminar", "error");
+        }
+      }
+
+      if (e.target.classList.contains("discount-btn")) {
+        let id = e.target.dataset.id;
+        let producto = products.find((p) => (p.id = id));
+        let objProducto = new Producto(
+          producto.name,
+          producto.price,
+          producto.image
+        );
+        let objProductoConDto = new ProductoConDescuento(objProducto, 10);
+
+        let res = await fetch(`${API_URL}/${id}`, {
+          headers: {
+            "Content-Type": "application/json",
+          },
+          method: "PUT",
+          body: JSON.stringify({ price: objProductoConDto.precioFinal() }),
+        });
+
+        if (res.ok) {
+          showToast("Descuento aplicado correctamente", "success");
+          setTimeout(() => location.reload(), 3000);
+        } else {
+          showToast("Error al actualizar el precio del producto", "error");
         }
       }
     });

@@ -1,17 +1,29 @@
-class Producto {
+export class Producto {
   nombre = "";
   precio = 0;
   img = "";
 
-  constructor(nombre, precio, img = "") {
+  constructor(nombre = "", precio = 0, img = "") {
     this.nombre = nombre;
     this.precio = precio;
     this.img = img;
   }
 }
 
-class ProductoConDescuento extends Producto {
+export class ProductoConDescuento extends Producto {
+  descuentoAplicado = 0;
+
+  constructor(producto, dto) {
+    super(producto.nombre, producto.precio, producto.img);
+
+    this.descuentoAplicado = this.calcularDto(dto);
+  }
+
   calcularDto(porcentajeDto) {
-    return super.precio * (porcentajeDto / 100);
+    return this.precio * (porcentajeDto / 100);
+  }
+
+  precioFinal() {
+    return this.precio - this.descuentoAplicado;
   }
 }
