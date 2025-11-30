@@ -1,9 +1,11 @@
 import { fetchProducts } from "./products.js";
+import { getWishList, renderWishList } from "./wishList.js";
 var products = await fetchProducts();
 
 const track = document.getElementById("carouselTrack");
 const prevBtn = document.getElementById("prevBtn");
 const nextBtn = document.getElementById("nextBtn");
+const wishListContainer = document.getElementById("wishList");
 
 let currentIndex = 0;
 let itemsPerView = 3;
@@ -20,9 +22,11 @@ function renderProducts() {
     .map(
       (product) => `
                 <div class="product-card">
-                    <div class="product-image">${product.image}</div>
+                    <div class="product-image product-card__image">${product.image}</div>
                     <h3 class="product-title">${product.name}</h3>
                     <p class="product-price">$${product.price}</p>
+                    <button class="btn fav-btn" data-id="${product.id}">⭐</button>
+                    <button class="btn chart-btn" data-id="${product.id}">🛒</button>
                 </div>
             `
     )
@@ -62,6 +66,28 @@ window.addEventListener("resize", () => {
   updateCarousel();
 });
 
+track.addEventListener("click", (e) => {
+  if (e.target.classList.contains("fav-btn")) {
+    // convertir siempre a array
+    let wishList = getWishList();
+
+    let id = e.target.dataset.id;
+    let product = products.find((p) => p.id == id);
+
+    // comprobar si ya existe
+    if (!wishList.find((p) => p.id == id)) {
+      wishList.push(product);
+
+      // guardar en localStorage
+      localStorage.setItem("wishList", JSON.stringify(wishList));
+
+      // actualizar pantalla
+      renderWishList(wishListContainer);
+    }
+  }
+});
+
 renderProducts();
+renderWishList(wishListContainer);
 itemsPerView = calculateItemsPerView();
 updateCarousel();

@@ -35,7 +35,8 @@ $translations = [
         'admin_panel' => 'Panel de Administrador',
         'remove' => 'Eliminar',
         'clear_cart' => 'Vaciar Carrito',
-        'currency' => '€'
+        'currency' => '€',
+        'wish_list' => 'Lista de deseos'
     ],
     'en' => [
         'site_title' => 'My Online Store',
@@ -72,7 +73,8 @@ $translations = [
         'admin_panel' => 'Admin Panel',
         'remove' => 'Remove',
         'clear_cart' => 'Clear Cart',
-        'currency' => '€'
+        'currency' => '€',
+        'wish_list' => 'Wish list'
     ]
 ];
 

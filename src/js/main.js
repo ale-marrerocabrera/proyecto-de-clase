@@ -2,9 +2,11 @@ import { fetchProducts } from "./products.js";
 import { showToast } from "./config.js";
 import { API_URL } from "./variables.js";
 import { Producto, ProductoConDescuento } from "./model/producto.js";
+import { renderWishList, getWishList } from "./wishList.js";
 
 window.onload = async () => {
   const productsContainer = document.getElementById("manageProducts");
+  const wishListContainer = document.getElementById("wishList");
   var products = await fetchProducts();
 
   products.forEach((product) => {
@@ -64,6 +66,21 @@ window.onload = async () => {
         } else {
           showToast("Error al actualizar el precio del producto", "error");
         }
+      }
+    });
+  }
+
+  // Lista de deseos
+
+  if (wishListContainer != null) {
+    wishListContainer.addEventListener("click", (e) => {
+      if (e.target.classList.contains("delete-wish-btn")) {
+        let id = e.target.dataset.id;
+        let wishList = getWishList();
+
+        wishList = wishList.filter((p) => p.id != id);
+        localStorage.setItem("wishList", JSON.stringify(wishList));
+        renderWishList();
       }
     });
   }

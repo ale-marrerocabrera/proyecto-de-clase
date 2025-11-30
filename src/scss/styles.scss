@@ -494,6 +494,7 @@ body {
       display: flex;
       transition: transform 0.3s ease-in-out;
       gap: 20px;
+      user-select: none;
 
       .product-card {
         min-width: calc(33.333% - 14px);
@@ -671,4 +672,64 @@ body {
 
 .mt-2 {
   margin-top: 20px;
+}
+
+@media (max-width: 768px) {
+  .header {
+    &__container {
+      flex-direction: column;
+      text-align: center;
+    }
+
+    &__nav {
+      justify-content: center;
+    }
+  }
+
+  .cart__table {
+    font-size: 0.875rem;
+
+    th,
+    td {
+      padding: v.$spacing-sm;
+    }
+  }
+
+  .cart__actions {
+    flex-direction: column;
+
+    .btn {
+      width: 100%;
+    }
+  }
+
+  .products__grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.preferences {
+  max-width: 500px;
+  margin: 0 auto;
+
+  &__title {
+    text-align: center;
+    margin-bottom: v.$spacing-xl;
+    font-size: 2rem;
+  }
+
+  &__form {
+    padding: v.$spacing-xl;
+    border-radius: v.$border-radius-lg;
+
+    .light & {
+      background-color: v.$light-card-bg;
+      box-shadow: v.$shadow-md;
+    }
+
+    .dark & {
+      background-color: v.$dark-card-bg;
+      box-shadow: v.$shadow-md;
+    }
+  }
 }

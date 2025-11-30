@@ -25,7 +25,7 @@ require_once "../includes/lang.php";
                         <?php echo t('cart'); ?>
                         <span class="cart-badge" id="cart-count"><?php echo getCartCount(); ?></span>
                     </a>
-                    <a href="preferencias.php" class="nav__link"><?php echo t('preferences'); ?></a>
+                    <a href="preferences.php" class="nav__link"><?php echo t('preferences'); ?></a>
                     <?php if (isLoggedIn()): ?>
                         <span class="nav__user">
                             <?php echo t('welcome'); ?>, <?php echo htmlspecialchars(getUsername()); ?>
