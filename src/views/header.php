@@ -21,7 +21,7 @@ require_once "../includes/lang.php";
             <nav class="header__nav">
                 <?php if (isAdmin()): ?><a href="manage_products.php" class="nav__link"><?php echo t('products');
                                                                                     endif ?></a>
-                    <a href="carrito.php" class="nav__link nav__link--cart">
+                    <a href="cart.php" class="nav__link nav__link--cart">
                         <?php echo t('cart'); ?>
                         <span class="cart-badge" id="cart-count"><?php echo getCartCount(); ?></span>
                     </a>

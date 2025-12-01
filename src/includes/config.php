@@ -5,51 +5,57 @@ session_start();
 $lang = isset($_COOKIE['language']) ? $_COOKIE['language'] : 'es';
 $theme = isset($_COOKIE['theme']) ? $_COOKIE['theme'] : 'light';
 
-if(!in_array($lang, ['es', 'en'])) {
+if (!in_array($lang, ['es', 'en'])) {
     $lang = 'es';
 }
 
-if(!in_array($theme, ['light', 'dark'])) {
+if (!in_array($theme, ['light', 'dark'])) {
     $theme = 'light';
 }
 
 require_once "lang.php";
 
-function isAdmin() {
+function isAdmin()
+{
     return isset($_SESSION['is_admin']) && $_SESSION['is_admin'] === true;
 }
 
-function getUsername() {
+function getUsername()
+{
     return $_SESSION['username'] ?? '';
 }
 
-function isLoggedIn() {
+function isLoggedIn()
+{
     return isset($_SESSION['logged_in']) && $_SESSION['logged_in'] === true;
 }
 
-function getCart() {
+function getCart()
+{
     if (isset($_COOKIE['cart'])) {
         return json_decode($_COOKIE['cart'], true) ?? [];
     }
     return [];
 }
 
-function getCartTotal() {
+function getCartTotal()
+{
     global $products;
     $cart = getCart();
     $total = 0;
-    
+
     foreach ($cart as $productId => $quantity) {
-        $product = getProductById($productId);
-        if ($product) {
-            $total += $product['price'] * $quantity;
-        }
+        //$product = getProductById($productId);
+        // if ($product) {
+        //     $total += $product['price'] * $quantity;
+        // }
     }
-    
+
     return $total;
 }
 
-function getCartCount() {
+function getCartCount()
+{
     $cart = getCart();
     return array_sum($cart);
 }
