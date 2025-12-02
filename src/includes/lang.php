@@ -36,7 +36,8 @@ $translations = [
         'remove' => 'Eliminar',
         'clear_cart' => 'Vaciar Carrito',
         'currency' => '€',
-        'wish_list' => 'Lista de deseos'
+        'wish_list' => 'Lista de deseos',
+        'search' => 'Buscar'
     ],
     'en' => [
         'site_title' => 'My Online Store',
@@ -74,7 +75,8 @@ $translations = [
         'remove' => 'Remove',
         'clear_cart' => 'Clear Cart',
         'currency' => '€',
-        'wish_list' => 'Wish list'
+        'wish_list' => 'Wish list',
+        'search' => 'Search'
     ]
 ];
 

@@ -1,40 +1,5 @@
 [
     {
-        "id": 15,
-        "name": "Router WiFi 6",
-        "name_en": "WiFi 6 Router",
-        "price": 129.99,
-        "image": "📡"
-    },
-    {
-        "id": 17,
-        "name": "Dron",
-        "name_en": "Drone",
-        "price": 399.99,
-        "image": "🚁"
-    },
-    {
-        "id": 19,
-        "name": "Volante Gamer",
-        "name_en": "Gaming Steering Wheel",
-        "price": 249.99,
-        "image": "🕹️"
-    },
-    {
-        "id": 20,
-        "name": "Televisor 55''",
-        "name_en": "55'' TV",
-        "price": 699.99,
-        "image": "📺"
-    },
-    {
-        "id": 21,
-        "name": "Barra de Sonido",
-        "name_en": "Sound Bar",
-        "price": 149.99,
-        "image": "📢"
-    },
-    {
         "id": 22,
         "name": "Cámara de Seguridad",
         "name_en": "Security Camera",
@@ -42,102 +7,20 @@
         "image": "🎥"
     },
     {
-        "id": 23,
-        "name": "Disco Duro 2TB",
-        "name_en": "2TB Hard Drive",
-        "price": 69.99,
-        "image": "💽"
-    },
-    {
-        "id": 24,
-        "name": "Cable HDMI",
-        "name_en": "HDMI Cable",
-        "price": 9.99,
-        "image": "🧵"
-    },
-    {
-        "id": 25,
-        "name": "Hub USB",
-        "name_en": "USB Hub",
-        "price": 14.99,
-        "image": "🔗"
-    },
-    {
         "id": 26,
         "name": "Lámpara LED",
         "name_en": "LED Lamp",
-        "price": 29.99,
-        "image": "💡"
-    },
-    {
-        "id": 27,
-        "name": "Ventilador Inteligente",
-        "name_en": "Smart Fan",
-        "price": 79.99,
-        "image": "🌀"
-    },
-    {
-        "id": 28,
-        "name": "Termostato Inteligente",
-        "name_en": "Smart Thermostat",
-        "price": 149.99,
-        "image": "🌡️"
-    },
-    {
-        "id": 29,
-        "name": "Cerradura Inteligente",
-        "name_en": "Smart Lock",
-        "price": 179.99,
-        "image": "🔐"
-    },
-    {
-        "id": 30,
-        "name": "Aspiradora Robot",
-        "name_en": "Robot Vacuum",
-        "price": 249.99,
-        "image": "🤖"
-    },
-    {
-        "id": 31,
-        "name": "Batería Portátil",
-        "name_en": "Power Bank",
-        "price": 39.99,
-        "image": "🔋"
-    },
-    {
-        "id": 32,
-        "name": "Control Universal",
-        "name_en": "Universal Remote",
-        "price": 19.99,
-        "image": "🎛️"
-    },
-    {
-        "id": 33,
-        "name": "Repetidor WiFi",
-        "name_en": "WiFi Extender",
-        "price": 34.99,
-        "image": "📡"
+        "price": 71.991,
+        "image": "💡",
+        "updated_at": "2025-12-02 15:37:57"
     },
     {
         "id": 34,
         "name": "Cámara Web HD",
         "name_en": "HD Webcam",
-        "price": 59.99,
-        "image": "🎦"
-    },
-    {
-        "id": 35,
-        "name": "Teclado Inalámbrico",
-        "name_en": "Wireless Keyboard",
-        "price": 49.99,
-        "image": "⌨️"
-    },
-    {
-        "id": 36,
-        "name": "Mouse Inalámbrico",
-        "name_en": "Wireless Mouse",
-        "price": 24.99,
-        "image": "🖱️"
+        "price": 58.312709999999996,
+        "image": "🎦",
+        "updated_at": "2025-12-02 15:43:11"
     },
     {
         "id": 37,
@@ -152,13 +35,6 @@
         "name_en": "Gaming Chair",
         "price": 199.99,
         "image": "🪑"
-    },
-    {
-        "id": 39,
-        "name": "Micrófono USB",
-        "name_en": "USB Microphone",
-        "price": 79.99,
-        "image": "🎙️"
     },
     {
         "id": 40,
@@ -229,12 +105,5 @@
         "name_en": "Portable Solar Panel",
         "price": 99.99,
         "image": "🔆"
-    },
-    {
-        "id": 50,
-        "name": "Cámara 360°",
-        "name_en": "360° Camera",
-        "price": 249.99,
-        "image": "🧿"
     }
 ]

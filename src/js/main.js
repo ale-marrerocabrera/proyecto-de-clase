@@ -7,50 +7,72 @@ import { renderWishList, getWishList } from "./wishList.js";
 window.onload = async () => {
   const productsContainer = document.getElementById("manageProducts");
   const wishListContainer = document.getElementById("wishList");
+  const productSearchDom = document.getElementById("searchProducts");
   var products = await fetchProducts();
+  renderProducts(products);
 
-  products.forEach((product) => {
-    if (productsContainer != null) {
-      productsContainer.innerHTML += `
+  function renderProducts(products) {
+    productsContainer.innerHTML = "";
+    products.forEach((product) => {
+      if (productsContainer != null) {
+        productsContainer.innerHTML += `
       <div class="product-card product-card__content" id="manageProducts">
 
         <div class="product-card__name">${product.name}</div>
         <div class="product-card__image">${product.image}</div>
-        <div class="product-card__price">${product.price}€</div>
+        <div class="product-card__price">${product.price.toFixed(2)}€</div>
         <button class="btn delete-btn" data-id="${product.id}">🗑️</button>
         <button class="btn discount-btn" data-id="${product.id}">Dto</button>
       </form>
     </div>
   `;
-    }
-  });
+      }
+    });
+  }
 
   if (productsContainer != null) {
     productsContainer.addEventListener("click", async (e) => {
       if (e.target.classList.contains("delete-btn")) {
         let id = e.target.dataset.id;
 
-        let res = await fetch(`${API_URL}/${id}`, {
-          method: "DELETE",
-        });
-
-        if (res.ok) {
-          showToast("Producto eliminado correctamente", "success");
-          setTimeout(() => location.reload(), 3000);
-        } else {
-          showToast("Error al eliminar", "error");
+        if (!confirm("Estás seguro de eliminar el producto?")) {
+          return;
         }
+
+        await fetch(`${API_URL}/${id}`, {
+          method: "DELETE",
+        })
+          .then((res) => {
+            if (res.ok) {
+              showToast("Producto eliminado correctamente", "success");
+              setTimeout(
+                async () => renderProducts(await fetchProducts()),
+                1000
+              );
+            } else {
+              return res.json().then((errorData) => {
+                showToast(errorData.message || "Error al eliminar", "error");
+              });
+            }
+          })
+          .catch((error) => {
+            console.error("Error al eliminar producto:", error);
+            showToast("Error de conexión", "error");
+          });
       }
 
       if (e.target.classList.contains("discount-btn")) {
         let id = e.target.dataset.id;
-        let producto = products.find((p) => (p.id = id));
+        let producto = products.find((p) => p.id == id);
         let objProducto = new Producto(
           producto.name,
           producto.price,
           producto.image
         );
         let objProductoConDto = new ProductoConDescuento(objProducto, 10);
+        console.log(objProducto);
+        console.log(objProductoConDto);
+        console.log(objProductoConDto.precioFinal());
 
         let res = await fetch(`${API_URL}/${id}`, {
           headers: {
@@ -62,7 +84,7 @@ window.onload = async () => {
 
         if (res.ok) {
           showToast("Descuento aplicado correctamente", "success");
-          setTimeout(() => location.reload(), 3000);
+          setTimeout(async () => renderProducts(await fetchProducts()), 1000);
         } else {
           showToast("Error al actualizar el precio del producto", "error");
         }
@@ -84,4 +106,18 @@ window.onload = async () => {
       }
     });
   }
+
+  // Buscador de productos
+  productSearchDom.addEventListener("input", (e) => {
+    let searchQuery = e.target.value.toLowerCase().trim();
+
+    if (searchQuery === "") {
+      renderProducts(products);
+    } else {
+      const filteredProducts = products.filter((p) =>
+        p.name.toLowerCase().includes(searchQuery)
+      );
+      renderProducts(filteredProducts);
+    }
+  });
 };

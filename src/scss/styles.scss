@@ -486,16 +486,44 @@ body {
   margin-bottom: v.$spacing-md;
   padding: v.$spacing-xl;
 
+  // Reducir padding en móviles
+  @media (max-width: 768px) {
+    padding: v.$spacing-md;
+    margin-top: v.$spacing-md;
+  }
+
+  @media (max-width: 480px) {
+    padding: v.$spacing-sm;
+  }
+
   .carousel-wrapper {
     overflow: hidden;
     border-radius: 10px;
     padding: 20px;
+    max-width: 90vw;
+
+    @media (max-width: 768px) {
+      padding: 15px;
+      border-radius: 8px;
+    }
+
+    @media (max-width: 480px) {
+      padding: 10px;
+    }
 
     .carousel-track {
       display: flex;
       transition: transform 0.3s ease-in-out;
       gap: 20px;
       user-select: none;
+
+      @media (max-width: 768px) {
+        gap: 15px;
+      }
+
+      @media (max-width: 480px) {
+        gap: 10px;
+      }
 
       .product-card {
         min-width: calc(33.333% - 14px);
@@ -504,12 +532,29 @@ body {
         padding: 20px;
         box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
         text-align: center;
+        flex-shrink: 0; // Importante para el carrusel
+
+        // Media queries para tamaños de tarjeta
+        @media (max-width: 1024px) {
+          min-width: calc(50% - 10px);
+        }
+
+        @media (max-width: 768px) {
+          min-width: calc(50% - 7.5px);
+          padding: 15px;
+        }
+
+        @media (max-width: 480px) {
+          min-width: calc(100% - 5px);
+          padding: 15px;
+        }
 
         &.dark {
           background-color: v.$dark-bg;
           border: 1px solid v.$dark-border;
           color: v.$dark-text;
         }
+
         .light & {
           background-color: v.$light-card-bg;
           border: 1px solid v.$light-border;
@@ -527,18 +572,46 @@ body {
           justify-content: center;
           color: white;
           font-size: 48px;
+
+          @media (max-width: 768px) {
+            height: 180px;
+            font-size: 40px;
+          }
+
+          @media (max-width: 480px) {
+            height: 160px;
+            font-size: 36px;
+            margin-bottom: 12px;
+          }
         }
 
         .product-title {
           font-size: 18px;
           margin-bottom: 10px;
           color: #333;
+
+          @media (max-width: 768px) {
+            font-size: 16px;
+          }
+
+          @media (max-width: 480px) {
+            font-size: 15px;
+            margin-bottom: 8px;
+          }
         }
 
         .product-price {
           font-size: 24px;
           color: #667eea;
           font-weight: bold;
+
+          @media (max-width: 768px) {
+            font-size: 22px;
+          }
+
+          @media (max-width: 480px) {
+            font-size: 20px;
+          }
         }
       }
     }
@@ -550,6 +623,16 @@ body {
     gap: 15px;
     margin-top: 30px;
 
+    @media (max-width: 768px) {
+      margin-top: 20px;
+      gap: 12px;
+    }
+
+    @media (max-width: 480px) {
+      margin-top: 15px;
+      gap: 10px;
+    }
+
     .carousel-btn {
       background: #667eea;
       color: white;
@@ -560,31 +643,35 @@ body {
       font-size: 20px;
       cursor: pointer;
       transition: background 0.3s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+
+      @media (max-width: 768px) {
+        width: 45px;
+        height: 45px;
+        font-size: 18px;
+      }
+
+      @media (max-width: 480px) {
+        width: 40px;
+        height: 40px;
+        font-size: 16px;
+      }
 
       &:hover {
         background: #764ba2;
       }
 
+      &:active {
+        transform: scale(0.95);
+      }
+
       &:disabled {
         background: #ccc;
         cursor: not-allowed;
+        opacity: 0.6;
       }
-    }
-  }
-}
-
-@media (max-width: 768px) {
-  .carousel-container {
-    .product-card {
-      min-width: calc(50% - 10px);
-    }
-  }
-}
-
-@media (max-width: 480px) {
-  .carousel-container {
-    .product-card {
-      min-width: 100%;
     }
   }
 }
