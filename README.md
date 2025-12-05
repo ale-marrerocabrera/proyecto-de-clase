@@ -18,3 +18,5 @@
 - Luego, situate en la raiz del proyecto y haz un `npm install`.
 
 - Finalmente, haz un `npm run sass` para compilar los archivos css.
+
+Cuando se haya hecho todo, mueve la carpeta a tu `htdocs` de xampp. La ruta de inicio es src/views/index.php
