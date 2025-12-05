@@ -1,5 +1,6 @@
 import { fetchProducts } from "./products.js";
 import { getWishList, renderWishList } from "./wishList.js";
+
 var products = await fetchProducts();
 
 const track = document.getElementById("carouselTrack");
@@ -22,11 +23,19 @@ function renderProducts() {
     .map(
       (product) => `
                 <div class="product-card">
-                    <div class="product-image product-card__image">${product.image}</div>
+                    <div class="product-image product-card__image">${
+                      product.image
+                    }</div>
                     <h3 class="product-title">${product.name}</h3>
-                    <p class="product-price">$${product.price}</p>
-                    <button class="btn fav-btn" data-id="${product.id}">⭐</button>
-                    <button class="btn chart-btn" data-id="${product.id}">🛒</button>
+                    <p class="product-price">$${product.price.toFixed(2)}</p>
+                    <button class="btn fav-btn" data-id="${
+                      product.id
+                    }">⭐</button>
+                    <button 
+                    onclick="addToCart(${product.id}, '${product.name}', ${
+        product.price
+      })"
+                    class="btn cart-btn" data-id="${product.id}">🛒</button>
                 </div>
             `
     )
@@ -68,20 +77,16 @@ window.addEventListener("resize", () => {
 
 track.addEventListener("click", (e) => {
   if (e.target.classList.contains("fav-btn")) {
-    // convertir siempre a array
     let wishList = getWishList();
 
     let id = e.target.dataset.id;
     let product = products.find((p) => p.id == id);
 
-    // comprobar si ya existe
     if (!wishList.find((p) => p.id == id)) {
       wishList.push(product);
 
-      // guardar en localStorage
       localStorage.setItem("wishList", JSON.stringify(wishList));
 
-      // actualizar pantalla
       renderWishList(wishListContainer);
     }
   }

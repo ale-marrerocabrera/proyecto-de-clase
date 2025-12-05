@@ -1,20 +1,25 @@
 import { fetchProducts } from "./products.js";
-import { showToast } from "./config.js";
+import { showToast, removeAccents } from "./config.js";
 import { API_URL } from "./variables.js";
 import { Producto, ProductoConDescuento } from "./model/producto.js";
 import { renderWishList, getWishList } from "./wishList.js";
+import { addToCart, removeFromCart, clearCart } from "./cart.js";
 
 window.onload = async () => {
+  window.addToCart = addToCart;
+  window.removeFromCart = removeFromCart;
+  window.clearCart = clearCart;
   const productsContainer = document.getElementById("manageProducts");
   const wishListContainer = document.getElementById("wishList");
   const productSearchDom = document.getElementById("searchProducts");
+
   var products = await fetchProducts();
   renderProducts(products);
 
   function renderProducts(products) {
-    productsContainer.innerHTML = "";
-    products.forEach((product) => {
-      if (productsContainer != null) {
+    if (productsContainer != null) {
+      productsContainer.innerHTML = "";
+      products.forEach((product) => {
         productsContainer.innerHTML += `
       <div class="product-card product-card__content" id="manageProducts">
 
@@ -22,12 +27,14 @@ window.onload = async () => {
         <div class="product-card__image">${product.image}</div>
         <div class="product-card__price">${product.price.toFixed(2)}€</div>
         <button class="btn delete-btn" data-id="${product.id}">🗑️</button>
-        <button class="btn discount-btn" data-id="${product.id}">Dto</button>
+        <button class="btn discount-btn" data-id="${
+          product.id
+        }">-10% DTO</button>
       </form>
     </div>
   `;
-      }
-    });
+      });
+    }
   }
 
   if (productsContainer != null) {
@@ -62,6 +69,7 @@ window.onload = async () => {
       }
 
       if (e.target.classList.contains("discount-btn")) {
+        products = await fetchProducts();
         let id = e.target.dataset.id;
         let producto = products.find((p) => p.id == id);
         let objProducto = new Producto(
@@ -108,16 +116,19 @@ window.onload = async () => {
   }
 
   // Buscador de productos
-  productSearchDom.addEventListener("input", (e) => {
-    let searchQuery = e.target.value.toLowerCase().trim();
+  if (productSearchDom != null) {
+    productSearchDom.addEventListener("input", (e) => {
+      let searchQuery = e.target.value.toLowerCase().trim();
 
-    if (searchQuery === "") {
-      renderProducts(products);
-    } else {
-      const filteredProducts = products.filter((p) =>
-        p.name.toLowerCase().includes(searchQuery)
-      );
-      renderProducts(filteredProducts);
-    }
-  });
+      if (searchQuery === "") {
+        renderProducts(products);
+      } else {
+        const filteredProducts = products.filter((p) => {
+          const productName = removeAccents(p.name.toLowerCase());
+          return productName.includes(searchQuery);
+        });
+        renderProducts(filteredProducts);
+      }
+    });
+  }
 };

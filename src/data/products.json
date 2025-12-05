@@ -3,8 +3,9 @@
         "id": 22,
         "name": "Cámara de Seguridad",
         "name_en": "Security Camera",
-        "price": 79.99,
-        "image": "🎥"
+        "price": 64.7919,
+        "image": "🎥",
+        "updated_at": "2025-12-05 18:23:39"
     },
     {
         "id": 26,
@@ -26,8 +27,9 @@
         "id": 37,
         "name": "Soporte para Laptop",
         "name_en": "Laptop Stand",
-        "price": 29.99,
-        "image": "🪧"
+        "price": 15.93791559,
+        "image": "🪧",
+        "updated_at": "2025-12-05 18:17:57"
     },
     {
         "id": 38,
@@ -54,8 +56,9 @@
         "id": 42,
         "name": "Cámara Deportiva",
         "name_en": "Action Camera",
-        "price": 199.99,
-        "image": "📹"
+        "price": 179.991,
+        "image": "📹",
+        "updated_at": "2025-12-05 18:12:58"
     },
     {
         "id": 43,
@@ -68,8 +71,9 @@
         "id": 44,
         "name": "Luz RGB",
         "name_en": "RGB Light",
-        "price": 24.99,
-        "image": "🟥"
+        "price": 22.491,
+        "image": "🟥",
+        "updated_at": "2025-12-05 18:11:27"
     },
     {
         "id": 45,
@@ -82,8 +86,9 @@
         "id": 46,
         "name": "Sistema de Alarma",
         "name_en": "Alarm System",
-        "price": 129.99,
-        "image": "🚨"
+        "price": 116.99100000000001,
+        "image": "🚨",
+        "updated_at": "2025-12-05 18:11:49"
     },
     {
         "id": 47,
@@ -103,7 +108,8 @@
         "id": 49,
         "name": "Panel Solar Portátil",
         "name_en": "Portable Solar Panel",
-        "price": 99.99,
-        "image": "🔆"
+        "price": 80.9919,
+        "image": "🔆",
+        "updated_at": "2025-12-05 18:04:27"
     }
 ]

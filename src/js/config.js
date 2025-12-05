@@ -17,3 +17,7 @@ export function showToast(message, type = "success") {
     container.classList.add("hidden");
   }, 3000);
 }
+
+export function removeAccents(str) {
+  return str.normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+}

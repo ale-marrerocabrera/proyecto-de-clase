@@ -14,6 +14,7 @@ if (!in_array($theme, ['light', 'dark'])) {
 }
 
 require_once "lang.php";
+include_once "products.php";
 
 function isAdmin()
 {
@@ -45,10 +46,10 @@ function getCartTotal()
     $total = 0;
 
     foreach ($cart as $productId => $quantity) {
-        //$product = getProductById($productId);
-        // if ($product) {
-        //     $total += $product['price'] * $quantity;
-        // }
+        $product = getProductById($productId);
+        if ($product) {
+            $total += $product['price'] * $quantity;
+        }
     }
 
     return $total;
