@@ -4,7 +4,6 @@
 
 - Php
 - Javascript Vanilla
-- Docker (?)
 - Sass
 - Git
 
