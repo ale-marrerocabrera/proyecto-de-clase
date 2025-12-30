@@ -26,14 +26,14 @@ function renderProducts() {
                     <div class="product-image product-card__image">${
                       product.image
                     }</div>
-                    <h3 class="product-title">${product.name}</h3>
-                    <p class="product-price">$${product.price.toFixed(2)}</p>
+                    <h3 class="product-title">${product.nombre}</h3>
+                    <p class="product-precio">$${product.precio.toFixed(2)}</p>
                     <button class="btn fav-btn" data-id="${
                       product.id
                     }">⭐</button>
                     <button 
-                    onclick="addToCart(${product.id}, '${product.name}', ${
-        product.price
+                    onclick="addToCart(${product.id}, '${product.nombre}', ${
+        product.precio
       })"
                     class="btn cart-btn" data-id="${product.id}">🛒</button>
                 </div>

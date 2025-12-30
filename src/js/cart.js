@@ -31,7 +31,7 @@ function getCookie(name) {
   return null;
 }
 
-export function addToCart(productId, productName, price) {
+export function addToCart(productId, productName, precio) {
   const cart = getCart();
 
   if (cart[productId]) {
