@@ -1,16 +1,23 @@
 <?php
-
+include_once "../data/database_connection.php";
 $jsonFile = '../data/products.json';
 
 function getProducts()
 {
-    global $jsonFile;
-    if (!file_exists($jsonFile)) {
-        file_put_contents($jsonFile, json_encode([]));
-        return [];
+    $database = new Database();
+    $conn = $database->getConexion();
+    $sql = "SELECT * FROM productos";
+    $result = $conn->query($sql);
+    $productos = [];
+
+    if ($result && $result->num_rows > 0) {
+        while ($fila = $result->fetch_assoc()) {
+            $productos[] = $fila;
+        }
     }
-    $content = file_get_contents($jsonFile);
-    return json_decode($content, true) ?: [];
+
+    $database->cerrarConexion();
+    return $productos;
 }
 
 function getProductName($product, $lang) {
@@ -53,3 +60,5 @@ function getProductById($id) {
     }
     return null;
 }
+
+?>
