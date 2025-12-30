@@ -1,8 +1,8 @@
 <?php
 class Database {
     private $servidor = "localhost";
-    private $usuario = "root";
-    private $contraseña = "";
+    private $usuario = "tienda";
+    private $contraseña = "tienda123";
     private $base_datos = "tienda_online";
 
     private $conexion;

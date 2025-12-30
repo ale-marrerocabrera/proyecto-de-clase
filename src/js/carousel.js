@@ -27,7 +27,7 @@ function renderProducts() {
                       product.image
                     }</div>
                     <h3 class="product-title">${product.nombre}</h3>
-                    <p class="product-precio">$${product.precio.toFixed(2)}</p>
+                    <p class="product-precio">$${product.precio}</p>
                     <button class="btn fav-btn" data-id="${
                       product.id
                     }">⭐</button>
