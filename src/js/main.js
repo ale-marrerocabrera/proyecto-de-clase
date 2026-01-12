@@ -25,11 +25,9 @@ window.onload = async () => {
 
         <div class="product-card__name">${product.nombre}</div>
         <div class="product-card__image">${product.imagen}</div>
-        <div class="product-card__price">${product.precio.toFixed(2)}€</div>
+        <div class="product-card__price">${product.precio}€</div>
         <button class="btn delete-btn" data-id="${product.id}">🗑️</button>
-        <button class="btn discount-btn" data-id="${
-          product.id
-        }">-10% DTO</button>
+        <button class="btn discount-btn" data-id="${product.id}">-10% DTO</button>
       </form>
     </div>
   `;

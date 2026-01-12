@@ -8,7 +8,7 @@ export function renderWishList() {
       <div class="product-card product-card__content" id="manageProducts">
         <div class="product-card__name">${el.nombre}</div>
         <div class="product-card__image">${el.imagen}</div>
-        <div class="product-card__price">${el.precio.toFixed(2)}€</div>
+        <div class="product-card__price">${el.precio}€</div>
         <button class="btn delete-wish-btn" data-id="${el.id}">🗑️</button>
     </div>`;
     });
