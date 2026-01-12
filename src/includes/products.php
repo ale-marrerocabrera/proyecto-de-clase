@@ -20,8 +20,28 @@ function getProducts()
     return $productos;
 }
 
-function getProductName($product, $lang) {
-    return $lang === 'en' ? $product['name_en'] : $product['name'];
+function getProductName($productId, $lang)
+{
+    $database = new Database();
+    $conn = $database->getConexion();
+
+    $sql = "SELECT nombre, nombre_en FROM productos WHERE id = " . $productId;
+    $stmt = $conn->prepare($sql);
+    $stmt->bind_param("i", $productId);
+    $stmt->execute();
+    $result = $stmt->get_result();
+
+    $nombre = null;
+
+    if ($result && $result->num_rows > 0) {
+        $fila = $result->fetch_assoc();
+        $nombre = ($lang === 'en') ? $fila['nombre_en'] : $fila['nombre'];
+    }
+
+    $stmt->close();
+    $database->cerrarConexion();
+
+    return $nombre;
 }
 
 function saveProducts($products)
@@ -51,7 +71,8 @@ function generateId()
     return $maxId + 1;
 }
 
-function getProductById($id) {
+function getProductById($id)
+{
     $products = getProducts();
     foreach ($products as $product) {
         if ($product['id'] == $id) {
@@ -60,5 +81,3 @@ function getProductById($id) {
     }
     return null;
 }
-
-?>
