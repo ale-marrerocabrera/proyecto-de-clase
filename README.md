@@ -20,6 +20,8 @@
 
 Cuando se haya hecho todo, mueve la carpeta a tu `htdocs` de xampp. La ruta de inicio es `src/views/index.php`
 
+Para tener los productos tienes que crear un usuario en mysql llamado `tienda` y por contraseña `tienda123`. A parte, hay que copiar el codigo del [archivo](bbdd.sql) para la creacion de la base de datos
+
 ## TODO:
 
 - [] Crear botón para añadir un nuevo producto a la base de datos (Ale)
