@@ -10,9 +10,7 @@
 ## Iniciar el proyecto
 
 - Asegurate de tener en el archivo variables.js ubicado en [su ubicacion](src/js/variables.js),
-  la variable `API_URL` la cual debe tener bien definido el puerto. En mi caso,
-  en mi casa lo pongo en el puerto 81, pero seguramente cuando lo ejecutes, lo tendrás
-  que poner en el puerto 80 porque es el predefinido para las conexiones http.
+  la variable `API_URL` la cual debe tener bien definido el puerto.
 
 - Luego, situate en la raiz del proyecto y haz un `npm install`.
 
@@ -22,7 +20,7 @@ Cuando se haya hecho todo, mueve la carpeta a tu `htdocs` de xampp. La ruta de i
 
 Para tener los productos tienes que crear un usuario en mysql llamado `tienda` y por contraseña `tienda123`. A parte, hay que copiar el codigo del [archivo](bbdd.sql) para la creacion de la base de datos
 
-## TODO:
+## TODOLIST
 
 - [] Crear botón para añadir un nuevo producto a la base de datos (Ale)
 - [] Cambiar la lógica del eliminar producto  (Panda)

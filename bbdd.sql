@@ -55,3 +55,14 @@ CREATE TABLE carrito_producto (
     CONSTRAINT uk_carrito_producto
         UNIQUE (carrito_id, producto_id)
 );
+
+INSERT INTO productos (nombre, nombre_en, precio, stock, imagen) VALUES
+('Camiseta básica', 'Basic T-Shirt', 12.99, 50, 'camiseta_basica.jpg'),
+('Pantalón vaquero', 'Jeans', 39.99, 30, 'pantalon_vaquero.jpg'),
+('Zapatillas deportivas', 'Running Shoes', 59.99, 25, 'zapatillas_deportivas.jpg'),
+('Sudadera con capucha', 'Hoodie', 34.99, 20, 'sudadera_capucha.jpg'),
+('Chaqueta impermeable', 'Rain Jacket', 49.99, 15, 'chaqueta_impermeable.jpg'),
+('Gorra clásica', 'Classic Cap', 9.99, 40, 'gorra_clasica.jpg'),
+('Mochila urbana', 'Urban Backpack', 29.99, 18, 'mochila_urbana.jpg'),
+('Reloj digital', 'Digital Watch', 24.99, 22, 'reloj_digital.jpg');
+
