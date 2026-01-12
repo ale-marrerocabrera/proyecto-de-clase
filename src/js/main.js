@@ -23,9 +23,9 @@ window.onload = async () => {
         productsContainer.innerHTML += `
       <div class="product-card product-card__content" id="manageProducts">
 
-        <div class="product-card__name">${product.name}</div>
-        <div class="product-card__image">${product.image}</div>
-        <div class="product-card__price">${product.price.toFixed(2)}€</div>
+        <div class="product-card__name">${product.nombre}</div>
+        <div class="product-card__image">${product.imagen}</div>
+        <div class="product-card__price">${product.precio.toFixed(2)}€</div>
         <button class="btn delete-btn" data-id="${product.id}">🗑️</button>
         <button class="btn discount-btn" data-id="${
           product.id
@@ -73,9 +73,9 @@ window.onload = async () => {
         let id = e.target.dataset.id;
         let producto = products.find((p) => p.id == id);
         let objProducto = new Producto(
-          producto.name,
-          producto.price,
-          producto.image
+          producto.nombre,
+          producto.precio,
+          producto.imagen
         );
         let objProductoConDto = new ProductoConDescuento(objProducto, 10);
         console.log(objProducto);
