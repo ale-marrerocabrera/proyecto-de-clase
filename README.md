@@ -22,9 +22,9 @@ Cuando se haya hecho todo, mueve la carpeta a tu `htdocs` de xampp. La ruta de i
 
 ## TODO:
 
-[] Crear botón para añadir un nuevo producto a la base de datos (Ale)
-[] Cambiar la lógica del eliminar producto  (Panda)
-[] Cambiar la lógica del aplicar el descuento a cada producto (Panda)
-[] Añadir un botón a cada producto para actualizar/editar dicho producto 
-[] Coger cada usuario y su contraseña desde la base de datos 
-[] Implementar las imágenes (Crear si no existe la carpeta public/img) (Ale)
+- [] Crear botón para añadir un nuevo producto a la base de datos (Ale)
+- [] Cambiar la lógica del eliminar producto  (Panda)
+- [] Cambiar la lógica del aplicar el descuento a cada producto (Panda)
+- [] Añadir un botón a cada producto para actualizar/editar dicho producto 
+- [] Coger cada usuario y su contraseña desde la base de datos 
+- [] Implementar las imágenes (Crear si no existe la carpeta public/img) (Ale)
