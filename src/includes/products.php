@@ -138,7 +138,7 @@ function updateProduct($id, $input)
 
     $nombre = $input['nombre'] ?? $product['nombre'];
     $nombre_en = $input['nombre_en'] ?? $product['nombre_en'];
-    $precio = isset($input['price']) ? (float)$input['price'] : $product['precio']; 
+    $precio = isset($input['precio']) ? (float)$input['precio'] : $product['precio']; 
     $stock = isset($input['stock']) ? (int)$input['stock'] : $product['stock'];
     $imagen = $input['imagen'] ?? $product['imagen'];
 
@@ -151,7 +151,7 @@ function updateProduct($id, $input)
 
     $stmtUpdate = $conn->prepare($sqlUpdate);
     $stmtUpdate->bind_param(
-        'ssdsii',
+        'ssdisi',
         $nombre,
         $nombre_en,
         $precio,
