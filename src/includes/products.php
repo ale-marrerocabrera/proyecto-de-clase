@@ -181,3 +181,45 @@ function updateProduct($id, $input)
         'created_at' => $created_at
     ];
 }
+
+function createProduct($data)
+{
+    $database = new Database();
+    $conn = $database->getConexion();
+
+    $nombre = $data['nombre'] ?? '';
+    $nombre_en = $data['nombre_en'] ?? '';
+    $precio = isset($data['precio']) ? (float)$data['precio'] : 0;
+    $stock = isset($data['stock']) ? (int)$data['stock'] : 0;
+    $imagen = $data['imagen'] ?? null;
+
+    if (empty($nombre) || $precio <= 0) {
+        $database->cerrarConexion();
+        return false;
+    }
+
+    $sql = "INSERT INTO productos (nombre, nombre_en, precio, stock, imagen)
+            VALUES (?, ?, ?, ?, ?)";
+
+    $stmt = $conn->prepare($sql);
+    $stmt->bind_param("ssdss", $nombre, $nombre_en, $precio, $stock, $imagen);
+
+    $ok = $stmt->execute();
+    $insertId = $stmt->insert_id;
+
+    $stmt->close();
+    $database->cerrarConexion();
+
+    if (!$ok) return false;
+
+    return [
+        'id' => $insertId,
+        'nombre' => $nombre,
+        'nombre_en' => $nombre_en,
+        'precio' => $precio,
+        'stock' => $stock,
+        'imagen' => $imagen,
+        'created_at' => date('Y-m-d H:i:s')
+    ];
+}
+

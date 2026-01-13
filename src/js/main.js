@@ -24,7 +24,7 @@ window.onload = async () => {
       <div class="product-card product-card__content" id="manageProducts">
 
         <div class="product-card__name">${product.nombre}</div>
-        <div class="product-card__image">${product.imagen}</div>
+        <img class="product-card__image " src="http://localhost/proyecto-de-clase/src/public/products/img/${product.imagen}"></img>
         <div class="product-card__price">${product.precio}€</div>
         <button class="btn delete-btn" data-id="${product.id}">🗑️</button>
         <button class="btn discount-btn" data-id="${product.id}">-10% DTO</button>
@@ -129,4 +129,32 @@ window.onload = async () => {
       }
     });
   }
+
+  document
+    .getElementById("createProductForm")
+    .addEventListener("submit", async (e) => {
+      e.preventDefault();
+
+      const form = e.target;
+      const formData = new FormData(form);
+
+      try {
+        const res = await fetch(`${API_URL}`, {
+          method: "POST",
+          body: formData,
+        });
+
+        const data = await res.json();
+
+        if (data.success) {
+          alert("Producto creado correctamente");
+          form.reset();
+        } else {
+          alert("Error: " + data.message);
+        }
+      } catch (err) {
+        console.error(err);
+        alert("Error en la petición");
+      }
+    });
 };

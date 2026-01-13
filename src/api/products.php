@@ -63,34 +63,33 @@ switch ($method) {
         break;
 
     case 'POST':
-        if (!$input) {
-            sendResponse(400, null, 'Datos inválidos');
+
+        $data = $_POST;
+
+        // Subida de imagen
+        if (!empty($_FILES['imagen']['name'])) {
+            $uploadDir = '../public/products/img/';
+            if (!is_dir($uploadDir)) mkdir($uploadDir, 0777, true);
+
+            $extension = pathinfo($_FILES['imagen']['name'], PATHINFO_EXTENSION);
+            $fileName = uniqid('product_') . '.' . $extension;
+            $filePath = $uploadDir . $fileName;
+
+            if (move_uploaded_file($_FILES['imagen']['tmp_name'], $filePath)) {
+                $data['imagen'] = $fileName;
+            }
         }
 
-        if (empty($input['name']) || !isset($input['price'])) {
-            sendResponse(400, null, 'El nombre y precio son obligatorios');
+        $product = createProduct($data);
+
+        if (!$product) {
+            sendResponse(400, $product, 'No se pudo crear el producto');
         }
 
-        $products = getProducts();
-
-        $newProduct = [
-            'id' => generateId(),
-            'name' => trim($input['name']),
-            'price' => (float)$input['price'],
-            'name_en' => isset($input['name_en']) ? trim($input['name_en']) : '',
-            'stock' => isset($input['stock']) ? (int)$input['stock'] : 0,
-            'image' => isset($input['image']) ? trim($input['image']) : '',
-            'created_at' => date('Y-m-d H:i:s')
-        ];
-
-        $products[] = $newProduct;
-
-        if (saveProducts($products)) {
-            sendResponse(201, $newProduct, 'Producto creado exitosamente');
-        } else {
-            sendResponse(500, null, 'Error al guardar el producto');
-        }
+        sendResponse(201, $product, 'Producto creado correctamente');
         break;
+
+
 
     case 'PUT':
         

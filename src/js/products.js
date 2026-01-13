@@ -10,3 +10,21 @@ export async function fetchProducts() {
     console.error(err);
   }
 }
+
+const openBtn = document.getElementById("openCreateProduct");
+const modal = document.getElementById("createProductModal");
+const closeBtn = document.getElementById("closeCreateProduct");
+
+openBtn.addEventListener("click", () => {
+  modal.classList.add("active");
+});
+
+closeBtn.addEventListener("click", () => {
+  modal.classList.remove("active");
+});
+
+modal.addEventListener("click", (e) => {
+  if (e.target === modal) {
+    modal.classList.remove("active");
+  }
+});
