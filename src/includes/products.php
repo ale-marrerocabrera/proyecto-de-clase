@@ -73,13 +73,25 @@ function generateId()
 
 function getProductById($id)
 {
-    $products = getProducts();
-    foreach ($products as $product) {
-        if ($product['id'] == $id) {
-            return $product;
-        }
+    $database = new Database();
+    $conn = $database->getConexion();
+
+    $sql = "SELECT * FROM productos WHERE id = ?";
+    $stmt = $conn->prepare($sql);
+    $stmt->bind_param("i", $id);
+    $stmt->execute();
+
+    $result = $stmt->get_result();
+    $product = null;
+
+    if ($result && $result->num_rows > 0) {
+        $product = $result->fetch_assoc();
     }
-    return null;
+
+    $stmt->close();
+    $database->cerrarConexion();
+
+    return $product;
 }
 
 function deleteProduct($id)
