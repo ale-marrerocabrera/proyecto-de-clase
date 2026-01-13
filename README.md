@@ -24,7 +24,7 @@ Para tener los productos tienes que crear un usuario en mysql llamado `tienda` y
 
 - [] Crear botón para añadir un nuevo producto a la base de datos (Ale)
 - [x] Cambiar la lógica del eliminar producto  (Panda)
-- [] Cambiar la lógica del aplicar el descuento a cada producto (Panda)
+- [x] Cambiar la lógica del aplicar el descuento a cada producto (Panda)
 - [] Añadir un botón a cada producto para actualizar/editar dicho producto 
-- [] Coger cada usuario y su contraseña desde la base de datos 
+- [x] Coger cada usuario y su contraseña desde la base de datos (Panda)
 - [] Implementar las imágenes (Crear si no existe la carpeta public/img) (Ale)

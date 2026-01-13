@@ -2,19 +2,47 @@
 require_once "header.php";
 require_once "../includes/lang.php";
 
-if ($_SERVER['REQUEST_METHOD'] == "POST") {
-    if ($_POST["username"] == "admin" && $_POST["password"] == "admin123") {
-        $_SESSION['is_admin'] = true;
-        $_SESSION['logged_in'] = true;
-        $_SESSION['username'] = "Admin";
-    }
-    if ($_POST["username"] == "user" && $_POST["password"] == "user123") {
-        $_SESSION['is_admin'] = false;
-        $_SESSION['logged_in'] = true;
-        $_SESSION['username'] = $_POST["username"];
+function loginUser($username, $password)
+{
+    $database = new Database();
+    $conn = $database->getConexion();
+
+    $sql = "SELECT * FROM usuarios WHERE correo = ? OR nombre_usuario = ?";
+    $stmt = $conn->prepare($sql);
+    $stmt->bind_param("ss", $username, $username);
+    $stmt->execute();
+    $result = $stmt->get_result();
+    $user = $result->fetch_assoc();
+
+    if (!$user) {
+        return false;
     }
 
-    header("location: index.php");
+    if ($password !== $user['contraseña']) {
+        return false;
+    }
+
+    return $user;
+}
+
+if ($_SERVER['REQUEST_METHOD'] == "POST") {
+
+    $username = $_POST["username"];
+    $password = $_POST["password"];
+
+    $user = loginUser($username, $password);
+
+    if ($user) {
+        $_SESSION['logged_in'] = true;
+        $_SESSION['username'] = $user['nombre_usuario'];
+        $_SESSION['is_admin'] = ($user['rol'] === 'ADMIN');
+
+        header("location: index.php");
+        exit;
+    } else {
+        echo "Usuario o contraseña incorrectos";
+        echo $user;
+    }
 }
 ?>
 

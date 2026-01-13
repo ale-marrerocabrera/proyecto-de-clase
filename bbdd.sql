@@ -67,29 +67,29 @@ INSERT INTO productos (nombre, nombre_en, precio, stock, imagen) VALUES
 ('Reloj digital', 'Digital Watch', 24.99, 22, 'reloj_digital.jpg');
 
 
-INSERT INTO usuarios (correo, `contraseña`, nombre_usuario, rol) VALUES
-(
-  'admin@tienda.com',
-  'admin123',
-  'admin',
-  'ADMIN'
-),
-(
-  'juan@tienda.com',
-  'juan123',
-  'juan123',
-  'USER'
-),
-(
-  'maria@tienda.com',
-  'maria123',
-  'maria_dev',
-  'USER'
-),
-(
-  'carlos@tienda.com',
-  'carlos123',
-  'carlos_web',
-  'USER'
-);
+  INSERT INTO usuarios (correo, `contraseña`, nombre_usuario, rol) VALUES
+  (
+    'admin@tienda.com',
+    'admin123',
+    'admin',
+    'ADMIN'
+  ),
+  (
+    'juan@tienda.com',
+    'juan123',
+    'juan123',
+    'USER'
+  ),
+  (
+    'maria@tienda.com',
+    'maria123',
+    'maria_dev',
+    'USER'
+  ),
+  (
+    'carlos@tienda.com',
+    'carlos123',
+    'carlos_web',
+    'USER'
+  );
 
