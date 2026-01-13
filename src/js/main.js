@@ -85,7 +85,7 @@ window.onload = async () => {
             "Content-Type": "application/json",
           },
           method: "PUT",
-          body: JSON.stringify({ price: objProductoConDto.precioFinal() }),
+          body: JSON.stringify({ precio: objProductoConDto.precioFinal() }),
         });
 
         if (res.ok) {

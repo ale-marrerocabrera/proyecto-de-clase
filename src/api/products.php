@@ -93,6 +93,7 @@ switch ($method) {
         break;
 
     case 'PUT':
+        
         if (!$id) {
             sendResponse(400, null, 'ID de producto requerido');
         }
@@ -101,30 +102,14 @@ switch ($method) {
             sendResponse(400, null, 'Datos inválidos');
         }
 
-        $products = getProducts();
-        $result = findProductById($id);
+        $updatedProduct = updateProduct($id, $input);
 
-        if (!$result) {
-            sendResponse(404, null, 'Producto no encontrado');
-        }
-
-        $index = $result['index'];
-        $updatedProduct = $result['product'];
-
-        if (isset($input['name'])) $updatedProduct['name'] = trim($input['name']);
-        if (isset($input['price'])) $updatedProduct['price'] = (float)$input['price'];
-        if (isset($input['description'])) $updatedProduct['description'] = trim($input['description']);
-        if (isset($input['stock'])) $updatedProduct['stock'] = (int)$input['stock'];
-        if (isset($input['image'])) $updatedProduct['image'] = trim($input['image']);
-        $updatedProduct['updated_at'] = date('Y-m-d H:i:s');
-
-        $products[$index] = $updatedProduct;
-
-        if (saveProducts($products)) {
-            sendResponse(200, $updatedProduct, 'Producto actualizado exitosamente');
+        if ($updatedProduct) {
+            sendResponse(200, $updatedProduct, 'Producto actualizado correctamente');
         } else {
             sendResponse(500, null, 'Error al actualizar el producto');
         }
+
         break;
 
     case 'DELETE':

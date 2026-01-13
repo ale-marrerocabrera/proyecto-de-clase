@@ -116,3 +116,68 @@ function deleteProduct($id)
     return $result;
 }
 
+function updateProduct($id, $input)
+{
+    $database = new Database();
+    $conn = $database->getConexion();
+
+
+    $sql = "SELECT * FROM productos WHERE id = ?";
+    $stmt = $conn->prepare($sql);
+    $stmt->bind_param("i", $id);
+    $stmt->execute();
+    $result = $stmt->get_result();
+    $product = $result->fetch_assoc();
+
+    if (!$product) {
+        $stmt->close();
+        $database->cerrarConexion();
+        return false;
+    }
+
+
+    $nombre = $input['nombre'] ?? $product['nombre'];
+    $nombre_en = $input['nombre_en'] ?? $product['nombre_en'];
+    $precio = isset($input['price']) ? (float)$input['price'] : $product['precio']; 
+    $stock = isset($input['stock']) ? (int)$input['stock'] : $product['stock'];
+    $imagen = $input['imagen'] ?? $product['imagen'];
+
+    
+    $sqlUpdate = "
+        UPDATE productos 
+        SET nombre = ?, nombre_en = ?, precio = ?, stock = ?, imagen = ?
+        WHERE id = ?
+    ";
+
+    $stmtUpdate = $conn->prepare($sqlUpdate);
+    $stmtUpdate->bind_param(
+        'ssdsii',
+        $nombre,
+        $nombre_en,
+        $precio,
+        $stock,
+        $imagen,
+        $id
+    );
+
+    $ok = $stmtUpdate->execute();
+
+    $stmt->close();
+    $stmtUpdate->close();
+    $database->cerrarConexion();
+
+    if (!$ok) {
+        return false;
+    }
+
+    
+    return [
+        'id' => $id,
+        'nombre' => $nombre,
+        'nombre_en' => $nombre_en,
+        'precio' => $precio,
+        'stock' => $stock,
+        'imagen' => $imagen,
+        'created_at' => $created_at
+    ];
+}
