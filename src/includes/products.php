@@ -81,3 +81,26 @@ function getProductById($id)
     }
     return null;
 }
+
+function deleteProduct($id)
+{
+    $database = new Database();
+    $conn = $database->getConexion();
+
+    $sql = "DELETE FROM productos WHERE id = ?";
+    $stmt = $conn->prepare($sql);
+
+    if (!$stmt) {
+        $database->cerrarConexion();
+        return false;
+    }
+
+    $stmt->bind_param("i", $id);
+    $result = $stmt->execute();
+
+    $stmt->close();
+    $database->cerrarConexion();
+
+    return $result;
+}
+

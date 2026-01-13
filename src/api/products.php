@@ -128,25 +128,23 @@ switch ($method) {
         break;
 
     case 'DELETE':
+
         if (!$id) {
             sendResponse(400, null, 'ID de producto requerido');
         }
 
-        $products = getProducts();
-        $result = findProductById($id);
-
-        if (!$result) {
+        $product = getProductById($id);
+        if (!$product) {
             sendResponse(404, null, 'Producto no encontrado');
         }
 
-        array_splice($products, $result['index'], 1);
-
-        if (saveProducts($products)) {
+        if (deleteProduct($id)) {
             sendResponse(200, null, 'Producto eliminado exitosamente');
         } else {
             sendResponse(500, null, 'Error al eliminar el producto');
         }
         break;
+
 
     default:
         sendResponse(405, null, 'Método no permitido');

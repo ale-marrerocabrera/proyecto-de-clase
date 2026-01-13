@@ -23,7 +23,7 @@ Para tener los productos tienes que crear un usuario en mysql llamado `tienda` y
 ## TODOLIST
 
 - [] Crear botón para añadir un nuevo producto a la base de datos (Ale)
-- [] Cambiar la lógica del eliminar producto  (Panda)
+- [x] Cambiar la lógica del eliminar producto  (Panda)
 - [] Cambiar la lógica del aplicar el descuento a cada producto (Panda)
 - [] Añadir un botón a cada producto para actualizar/editar dicho producto 
 - [] Coger cada usuario y su contraseña desde la base de datos 
