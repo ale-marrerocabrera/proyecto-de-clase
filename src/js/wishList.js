@@ -7,7 +7,7 @@ export function renderWishList() {
       wishListContainer.innerHTML += `      
       <div class="product-card product-card__content" id="manageProducts">
         <div class="product-card__name">${el.nombre}</div>
-        <div class="product-card__image">${el.imagen}</div>
+        <img class="product-card__image" src="http://localhost/proyecto-de-clase/src/public/products/img/${el.imagen}"></img>
         <div class="product-card__price">${el.precio}€</div>
         <button class="btn delete-wish-btn" data-id="${el.id}">🗑️</button>
     </div>`;

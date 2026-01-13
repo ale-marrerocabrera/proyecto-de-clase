@@ -23,18 +23,12 @@ function renderProducts() {
     .map(
       (product) => `
                 <div class="product-card">
-                    <div class="product-image product-card__image">${
-                      product.image
-                    }</div>
+                    <img class="product-card__image" src="http://localhost/proyecto-de-clase/src/public/products/img/${product.imagen}"></img>
                     <h3 class="product-title">${product.nombre}</h3>
                     <p class="product-precio">$${product.precio}</p>
-                    <button class="btn fav-btn" data-id="${
-                      product.id
-                    }">⭐</button>
+                    <button class="btn fav-btn" data-id="${product.id}">⭐</button>
                     <button 
-                    onclick="addToCart(${product.id}, '${product.nombre}', ${
-        product.precio
-      })"
+                    onclick="addToCart(${product.id}, '${product.nombre}', ${product.precio})"
                     class="btn cart-btn" data-id="${product.id}">🛒</button>
                 </div>
             `

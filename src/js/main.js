@@ -12,6 +12,23 @@ window.onload = async () => {
   const productsContainer = document.getElementById("manageProducts");
   const wishListContainer = document.getElementById("wishList");
   const productSearchDom = document.getElementById("searchProducts");
+  const openBtn = document.getElementById("openCreateProduct");
+  const modal = document.getElementById("createProductModal");
+  const closeBtn = document.getElementById("closeCreateProduct");
+
+  openBtn.addEventListener("click", () => {
+    modal.classList.add("active");
+  });
+
+  closeBtn.addEventListener("click", () => {
+    modal.classList.remove("active");
+  });
+
+  modal.addEventListener("click", (e) => {
+    if (e.target === modal) {
+      modal.classList.remove("active");
+    }
+  });
 
   var products = await fetchProducts();
   renderProducts(products);
@@ -24,7 +41,7 @@ window.onload = async () => {
       <div class="product-card product-card__content" id="manageProducts">
 
         <div class="product-card__name">${product.nombre}</div>
-        <img class="product-card__image " src="http://localhost/proyecto-de-clase/src/public/products/img/${product.imagen}"></img>
+        <img class="product-card__image" src="http://localhost/proyecto-de-clase/src/public/products/img/${product.imagen}"></img>
         <div class="product-card__price">${product.precio}€</div>
         <button class="btn delete-btn" data-id="${product.id}">🗑️</button>
         <button class="btn discount-btn" data-id="${product.id}">-10% DTO</button>
