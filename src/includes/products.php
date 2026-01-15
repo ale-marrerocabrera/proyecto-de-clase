@@ -141,6 +141,7 @@ function updateProduct($id, $input)
     $precio = isset($input['precio']) ? (float)$input['precio'] : $product['precio']; 
     $stock = isset($input['stock']) ? (int)$input['stock'] : $product['stock'];
     $imagen = $input['imagen'] ?? $product['imagen'];
+    $created_at = $product['created_at'];
 
     
     $sqlUpdate = "

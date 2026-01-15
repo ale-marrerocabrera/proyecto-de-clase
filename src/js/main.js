@@ -12,9 +12,12 @@ window.onload = async () => {
   const productsContainer = document.getElementById("manageProducts");
   const wishListContainer = document.getElementById("wishList");
   const productSearchDom = document.getElementById("searchProducts");
-  const openBtn = document.getElementById("openCreateProduct");
   const modal = document.getElementById("createProductModal");
+  const modalUpdate = document.getElementById("updateProductModal");
+  const openBtn = document.getElementById("openCreateProduct");
   const closeBtn = document.getElementById("closeCreateProduct");
+  const closeUpdateBtn = document.getElementById("closeUpdateProduct");
+  const updateProductForm = document.getElementById("updateProductForm");
 
   openBtn.addEventListener("click", () => {
     modal.classList.add("active");
@@ -28,6 +31,16 @@ window.onload = async () => {
     if (e.target === modal) {
       modal.classList.remove("active");
     }
+  });
+
+  modalUpdate.addEventListener("click", (e) => {
+    if (e.target === modalUpdate) {
+      modalUpdate.classList.remove("active");
+    }
+  });
+
+  closeUpdateBtn.addEventListener("click", (e) => {
+    modalUpdate.classList.remove("active");
   });
 
   var products = await fetchProducts();
@@ -45,6 +58,7 @@ window.onload = async () => {
         <div class="product-card__price">${product.precio}€</div>
         <button class="btn delete-btn" data-id="${product.id}">🗑️</button>
         <button class="btn discount-btn" data-id="${product.id}">-10% DTO</button>
+        <button class="btn update-btn" data-id="${product.id}">Actualizar<button/>
       </form>
     </div>
   `;
@@ -112,6 +126,27 @@ window.onload = async () => {
           showToast("Error al actualizar el precio del producto", "error");
         }
       }
+
+      if (e.target.classList.contains("update-btn")) {
+        modalUpdate.classList.add("active");
+        let id = e.target.dataset.id;
+        modalUpdate.dataset.id = id;
+
+        const products = await fetchProducts();
+
+        const product = products.find((p) => String(p.id) === String(id));
+
+        updateProductForm.querySelector('[name="nombre"]').value =
+          product.nombre;
+
+        updateProductForm.querySelector('[name="precio"]').value =
+          product.precio;
+
+        updateProductForm.querySelector('[name="stock"]').value = product.stock;
+
+        updateProductForm.querySelector('[name="nombre_en"]').value =
+          product.nombre_en;
+      }
     });
   }
 
@@ -165,6 +200,7 @@ window.onload = async () => {
 
         if (data.success) {
           alert("Producto creado correctamente");
+          renderProducts(fetchProducts());
           form.reset();
         } else {
           alert("Error: " + data.message);
@@ -174,4 +210,33 @@ window.onload = async () => {
         alert("Error en la petición");
       }
     });
+
+  updateProductForm.addEventListener("submit", async (e) => {
+    e.preventDefault();
+
+    const form = e.target;
+    const formData = new FormData(form);
+    formData.append("_method", "PUT");
+    const id = modalUpdate.dataset.id;
+
+    try {
+      const res = await fetch(`${API_URL}/${id}`, {
+        method: "POST",
+        body: formData,
+      });
+
+      const data = await res.json();
+
+      if (data.success) {
+        alert("Producto actualizado correctamente");
+        renderProducts(await fetchProducts());
+        updateProductForm.reset();
+      } else {
+        alert("Error: " + data.message);
+      }
+    } catch (err) {
+      console.error(err);
+      alert("Error en la petición");
+    }
+  });
 };

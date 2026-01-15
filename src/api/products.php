@@ -22,6 +22,11 @@ function sendResponse($status, $data = null, $message = '')
 }
 
 $method = $_SERVER['REQUEST_METHOD'];
+
+if ($method === 'POST' && ($_POST['_method'] ?? '') === 'PUT') {
+    $method = 'PUT';
+}
+
 $input = json_decode(file_get_contents('php://input'), true);
 
 $requestUri = $_SERVER['REQUEST_URI'];
@@ -97,8 +102,24 @@ switch ($method) {
             sendResponse(400, null, 'ID de producto requerido');
         }
 
+        $input = $_POST;
+        unset($input['_method']);
+
         if (!$input) {
             sendResponse(400, null, 'Datos inválidos');
+        }
+
+        if (!empty($_FILES['imagen']['name'])) {
+            $uploadDir = '../public/products/img/';
+            if (!is_dir($uploadDir)) mkdir($uploadDir, 0777, true);
+
+            $extension = pathinfo($_FILES['imagen']['name'], PATHINFO_EXTENSION);
+            $fileName = uniqid('product_') . '.' . $extension;
+            $filePath = $uploadDir . $fileName;
+
+            if (move_uploaded_file($_FILES['imagen']['tmp_name'], $filePath)) {
+                $input['imagen'] = $fileName;
+            }
         }
 
         $updatedProduct = updateProduct($id, $input);
