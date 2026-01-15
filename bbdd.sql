@@ -57,14 +57,14 @@ CREATE TABLE carrito_producto (
 );
 
 INSERT INTO productos (nombre, nombre_en, precio, stock, imagen) VALUES
-('Camiseta básica', 'Basic T-Shirt', 12.99, 50, 'camiseta_basica.jpg'),
-('Pantalón vaquero', 'Jeans', 39.99, 30, 'pantalon_vaquero.jpg'),
-('Zapatillas deportivas', 'Running Shoes', 59.99, 25, 'zapatillas_deportivas.jpg'),
-('Sudadera con capucha', 'Hoodie', 34.99, 20, 'sudadera_capucha.jpg'),
-('Chaqueta impermeable', 'Rain Jacket', 49.99, 15, 'chaqueta_impermeable.jpg'),
-('Gorra clásica', 'Classic Cap', 9.99, 40, 'gorra_clasica.jpg'),
-('Mochila urbana', 'Urban Backpack', 29.99, 18, 'mochila_urbana.jpg'),
-('Reloj digital', 'Digital Watch', 24.99, 22, 'reloj_digital.jpg');
+('Camiseta básica', 'Basic T-Shirt', 12.99, 50, 'default-img.webp'),
+('Pantalón vaquero', 'Jeans', 39.99, 30, 'default-img.webp'),
+('Zapatillas deportivas', 'Running Shoes', 59.99, 25, 'default-img.webp'),
+('Sudadera con capucha', 'Hoodie', 34.99, 20, 'default-img.webp'),
+('Chaqueta impermeable', 'Rain Jacket', 49.99, 15, 'default-img.webp'),
+('Gorra clásica', 'Classic Cap', 9.99, 40, 'default-img.webp'),
+('Mochila urbana', 'Urban Backpack', 29.99, 18, 'default-img.webp'),
+('Reloj digital', 'Digital Watch', 24.99, 22, 'default-img.webp');
 
 
   INSERT INTO usuarios (correo, `contraseña`, nombre_usuario, rol) VALUES
