@@ -174,7 +174,7 @@ window.onload = async () => {
         renderProducts(products);
       } else {
         const filteredProducts = products.filter((p) => {
-          const productName = removeAccents(p.name.toLowerCase());
+          const productName = removeAccents(p.nombre.toLowerCase());
           return productName.includes(searchQuery);
         });
         renderProducts(filteredProducts);
