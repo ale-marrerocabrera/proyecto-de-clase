@@ -200,7 +200,7 @@ window.onload = async () => {
 
         if (data.success) {
           alert("Producto creado correctamente");
-          renderProducts(fetchProducts());
+          renderProducts(await(fetchProducts()));
           form.reset();
         } else {
           alert("Error: " + data.message);
