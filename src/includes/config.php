@@ -48,7 +48,7 @@ function getCartTotal()
     foreach ($cart as $productId => $quantity) {
         $product = getProductById($productId);
         if ($product) {
-            $total += $product['price'] * $quantity;
+            $total += $product['precio'] * $quantity;
         }
     }
 

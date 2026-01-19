@@ -34,17 +34,16 @@ $totalPrice = getCartTotal();
                             <?php if ($product): ?>
                                 <tr data-product-id="<?php echo $productId; ?>">
                                     <td>
-                                        <span class="cart__product-icon"><?php echo $product['image']; ?></span>
-                                        <?php echo htmlspecialchars(getProductName($product, $lang)); ?>
+                                        <span class="cart__product-icon"><?php echo $product['imagen']; ?></span>
+                                        <?php echo htmlspecialchars(getProductName($product['id'], $lang)); ?>
                                     </td>
-                                    <td><?php echo number_format($product['price'], 2); ?><?php echo t('currency'); ?></td>
+                                    <td><?php echo number_format($product['precio'], 2); ?><?php echo t('currency'); ?></td>
                                     <td><?php echo $quantity; ?></td>
-                                    <td><?php echo number_format($product['price'] * $quantity, 2); ?><?php echo t('currency'); ?></td>
+                                    <td><?php echo number_format($product['precio'] * $quantity, 2); ?><?php echo t('currency'); ?></td>
                                     <td>
-                                        <button 
+                                        <button
                                             class="btn btn--danger btn--small"
-                                            onclick="removeFromCart(<?php echo $productId; ?>)"
-                                        >
+                                            onclick="removeFromCart(<?php echo $productId; ?>)">
                                             <?php echo t('remove'); ?>
                                         </button>
                                     </td>

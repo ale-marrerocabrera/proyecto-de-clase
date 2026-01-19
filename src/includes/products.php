@@ -25,7 +25,7 @@ function getProductName($productId, $lang)
     $database = new Database();
     $conn = $database->getConexion();
 
-    $sql = "SELECT nombre, nombre_en FROM productos WHERE id = " . $productId;
+    $sql = "SELECT nombre, nombre_en FROM productos WHERE id = ?";
     $stmt = $conn->prepare($sql);
     $stmt->bind_param("i", $productId);
     $stmt->execute();
@@ -138,12 +138,12 @@ function updateProduct($id, $input)
 
     $nombre = $input['nombre'] ?? $product['nombre'];
     $nombre_en = $input['nombre_en'] ?? $product['nombre_en'];
-    $precio = isset($input['precio']) ? (float)$input['precio'] : $product['precio']; 
+    $precio = isset($input['precio']) ? (float)$input['precio'] : $product['precio'];
     $stock = isset($input['stock']) ? (int)$input['stock'] : $product['stock'];
     $imagen = $input['imagen'] ?? $product['imagen'];
     $created_at = $product['created_at'];
 
-    
+
     $sqlUpdate = "
         UPDATE productos 
         SET nombre = ?, nombre_en = ?, precio = ?, stock = ?, imagen = ?
@@ -171,7 +171,7 @@ function updateProduct($id, $input)
         return false;
     }
 
-    
+
     return [
         'id' => $id,
         'nombre' => $nombre,
@@ -223,4 +223,3 @@ function createProduct($data)
         'created_at' => date('Y-m-d H:i:s')
     ];
 }
-
